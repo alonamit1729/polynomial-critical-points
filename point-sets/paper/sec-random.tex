@@ -1,0 +1,58 @@
+\section{Large random sets, and open questions}\label{sec:random}
+
+\subsection{Random sets}
+Let $T$ consist of $k$ independent points, uniformly distributed in the unit square. Almost surely $T$ is realizable (Theorem~\ref{thm:exist}). It is strongly realizable when its heights, listed by abscissa, zigzag; in this model the heights in that order are independent and uniform, so
+\[
+\Pr(T\text{ is strongly realizable})=\frac{2E_k}{k!}\sim4\Big(\frac2\pi\Big)^{k+1},
+\]
+where $E_k$ is the number of alternating permutations of one type ($E_4=5$, $E_5=16$, $E_6=61$, $E_8=1385$), with the classical asymptotics $E_k/k!\sim2(2/\pi)^{k+1}$. The values $0.42$, $0.27$, $0.17$, $0.07$ for $k=4,5,6,8$ are close to the fractions of strongly realizable directions in Observation~\ref{obs:allzigzag}.
+
+\begin{proposition}\label{prop:random}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For $k\ge4$, $\mathbb E\,d(T)=\infty$, and $\mathbb E\big[\ds(T)\mid T\text{ zigzags}\big]=\infty$.
+\item There are constants $c,p>0$ such that $\Pr\big(d(T)\ge c\,k^2\big)\ge p$ for all $k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) With positive probability the second and third abscissas are close to each other and far from the others, while the corresponding heights differ by at least $\frac14$; and the conditional density of the gap $\delta_2=x_3-x_2$ is bounded below near $0$ on that event. By Theorem~\ref{thm:collisions}, $d\ge c'/\delta_2$ there, so $\Pr(d\ge n)\ge c''/n$ for large $n$, and $\sum_n\Pr(d\ge n)=\infty$. The zigzag condition has positive probability on the same event.
+
+(b) With probability bounded below, at least $k/4$ consecutive gaps lie in the middle half of $[x_1,x_k]$ and $x_1<\frac18$, $x_k>\frac78$; the smallest of these gaps is below $1/k^2$ with probability bounded below, by the standard estimates for uniform spacings; and the heights of its two points, which are independent of the abscissas, differ by at least $\frac14$ with probability $\frac9{16}$. On this event Theorem~\ref{thm:collisions} gives $d\ge c\,k^2$.
+\end{proof}
+
+So the least degree of a random set is at least of order $k^2$ with positive probability, and heavy-tailed. We expect the median to be of order $k^2$ as well, but we have no upper bound of that order.
+
+\subsection{Open questions}\label{sec:questions}
+
+\begin{question}\label{q:monotone}
+Is $\ds(T_\alpha)$ always monotone on each side of its minimum along a strongly realizable arc? Even for triangles, where each degree is decided by one ratio of moments, we have no proof.
+\end{question}
+
+\begin{question}
+Which centrally symmetric hexagons, and more generally which sets with $k\ge5$ points, have tight orientations, and how many? Is the number constant on large families, as for triangles and parallelograms?
+\end{question}
+
+\begin{question}
+Is the end of every step an algebraic number of controlled degree? Beyond the first steps in Table~\ref{tab:first}, which constraint is binding at a crossover: a face of the cone of positive $g$, or a tangency?
+\end{question}
+
+\begin{question}
+Why are the staircases of the triangle and the square regular, while those of the pentagon and the hexagon have steps of erratic widths, slivers and skipped degrees? Is regularity tied to the coalescing vertices lying at the centre or at the ends of the range of abscissas, as the heuristic in Section~\ref{sec:staircases} suggests?
+\end{question}
+
+\begin{question}
+Do the hexagon's steps of four for $t<0$ and its period-three pattern for $t>0$ (Observation~\ref{obs:hex}) persist for all degrees? Can the heuristic phase explanation be made rigorous?
+\end{question}
+
+\begin{question}
+Evaluate $c^*(r)$ and $C(\kappa)$ in closed form, prove Conjecture~\ref{conj:interior}, and prove the end-tie limits of Observation~\ref{obs:edge}. Is $c^*(1)=j_{1,1}^2$?
+\end{question}
+
+\begin{question}
+Describe the stiff segments of Observation~\ref{obs:stiff} quantitatively: which interval is the stiffest, and how does the spread of the family on it scale within a step?
+\end{question}
+
+\begin{question}
+For random sets, is the median of $d(T)$ of order $k^2$? What is the distribution of $d(T)/k^2$?
+\end{question}

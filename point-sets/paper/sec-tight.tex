@@ -1,0 +1,111 @@
+\section{Tight sets}\label{sec:tight}
+
+\begin{theorem}\label{thm:tight}
+A set $T$ with distinct abscissas is tight if and only if there are constants $c\ne0$ and $b$ with
+\[
+y_j=c\,\Omega(x_j)+b\qquad(j=1,\dots,k),
+\]
+equivalently $\Delta_i=c\int_{I_i}\omega$ for all $i$. The realization of degree $k+1$ is then unique, namely $P=c\,\Omega+b$.
+\end{theorem}
+
+\begin{proof}
+A realization of degree $k+1$ has $P'$ of degree $k$ vanishing at the $k$ nodes, so $P'=c\,\omega$.
+\end{proof}
+
+So over any $k$ abscissas there is a two-parameter family of tight sets, and in the $2k$-dimensional space of configurations they form a semialgebraic set $\mathcal T_k$ of dimension $k+2$. The two parameters are exactly the vertical part of the maps in Lemma~\ref{lem:invariance}; the horizontal part moves the abscissas. For $k\le2$ every set with distinct abscissas (and, for $k=2$, distinct heights) is tight.
+
+\begin{proposition}\label{prop:generic}
+For $k\ge4$, the configurations of $k$ points that have at least one tight orientation form a set of measure zero.
+\end{proposition}
+
+\begin{proof}
+That set is the image of $\R/\pi\Z\times\mathcal T_k$ under $(\alpha,T)\mapsto T_{-\alpha}$, a semialgebraic set of dimension at most $k+3<2k$.
+\end{proof}
+
+For three points the dimension count predicts finitely many tight orientations, and for centrally symmetric quadrilaterals as well, because the symmetry removes one condition (Lemma~\ref{lem:odd}). In both cases the number turns out not to depend on the shape.
+
+\subsection{Triangles}
+
+\begin{lemma}\label{lem:tri-tight}
+Let $T=\{A,B,C\}$ with $x_A<x_B<x_C$, and put $a=x_B-x_A$, $b=x_C-x_B$. Then $T$ is tight if and only if
+\[
+\frac{y_B-y_A}{y_B-y_C}=R\Big(\frac ab\Big),\qquad R(r)=\frac{r^3(r+2)}{2r+1}.
+\]
+The function $R$ increases from $0$ to $\infty$ on $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+With $x_A=0$ we have $\omega=x(x-a)(x-a-b)$ and
+\[
+\int_0^a\omega\,dx=\frac{a^3(a+2b)}{12},\qquad\int_a^{a+b}\omega\,dx=-\frac{b^3(b+2a)}{12},
+\]
+the second by the substitution $x\mapsto 2a+b-x$, which exchanges the roles of $a$ and $b$ and reverses the sign. By Theorem~\ref{thm:tight}, $T$ is tight exactly when $(y_B-y_A,\,y_C-y_B)$ is a nonzero multiple of these two numbers, which is the stated condition. The logarithmic derivative of $R$ is $\frac3r+\frac1{r+2}-\frac2{2r+1}>0$.
+\end{proof}
+
+\begin{theorem}\label{thm:triangles}
+Every triangle has exactly three tight orientations modulo $\pi$. In each of them a different vertex is the middle one in the $x$-order.
+\end{theorem}
+
+\begin{proof}
+Fix a vertex $B$, with angle $\beta\in(0,\pi)$. We show that among the orientations in which $B$ is the middle vertex there is exactly one tight one.
+
+By Lemma~\ref{lem:invariance} we may place $B$ at the origin, and after a reflection in the $x$-axis (which reverses the direction of rotation but does not change the number of tight orientations) we may assume that the ray $BA$ is obtained from the ray $BC$ by a counterclockwise rotation through $\beta$. In a given orientation write $C=q(\cos\psi,\sin\psi)$ and $A=p(\cos(\psi+\beta),\sin(\psi+\beta))$. As the orientation runs once around $\R/\pi\Z$, so does $\psi$, and the rotation by $\pi$ replaces $\psi$ by $\psi+\pi$. The vertex $B$ is the middle one exactly when $\cos\psi$ and $\cos(\psi+\beta)$ have opposite signs; choosing the representative $\psi\in(-\frac\pi2,\frac\pi2)$, this means $\cos(\psi+\beta)<0$, that is, $\psi\in J=(\frac\pi2-\beta,\frac\pi2)$. Then $A$ is on the left and $C$ on the right, with
+\[
+\frac ab=\frac pq\cdot\frac{-\cos(\psi+\beta)}{\cos\psi}=\frac pq\big(\sin\beta\tan\psi-\cos\beta\big)=:r(\psi),
+\]
+\[
+\frac{y_B-y_A}{y_B-y_C}=\frac pq\cdot\frac{\sin(\psi+\beta)}{\sin\psi}=\frac pq\big(\cos\beta+\sin\beta\cot\psi\big)=:L(\psi).
+\]
+On $J$ the function $r$ increases strictly from $0$ to $\infty$, so $R(r(\psi))$ does too. The function $L$ is strictly decreasing on each interval where $\sin\psi\ne0$. By Lemma~\ref{lem:tri-tight} we must count the solutions of $L(\psi)=R(r(\psi))$ in $J$, and only $\psi$ with $L(\psi)>0$ can be solutions.
+
+If $\beta\le\frac\pi2$, then $J\subset[0,\frac\pi2)$ and $L>0$ on $J$. The difference $L-R\circ r$ is strictly decreasing on $J$; at the left end it tends to $\frac pq\sec\beta>0$ (to $+\infty$ if $\beta=\frac\pi2$), and at the right end to $-\infty$. So there is exactly one solution.
+
+If $\beta>\frac\pi2$, then $L>0$ exactly on $(0,\pi-\beta)\subset J$: for $\psi\in(\frac\pi2-\beta,0)$ the two sines have opposite signs, and for $\psi\in(\pi-\beta,\frac\pi2)$ we have $\sin(\psi+\beta)<0<\sin\psi$. On $(0,\pi-\beta)$ the difference $L-R\circ r$ is strictly decreasing from $+\infty$ to $-R(r(\pi-\beta))<0$, so again there is exactly one solution. (On the rest of $J$ the vertex $B$ is the middle one in height as well, and $T$ does not zigzag.)
+
+Each tight orientation has some middle vertex, so there are exactly three.
+\end{proof}
+
+For the equilateral triangle the three tight orientations are the three Chebyshev positions of Theorem~\ref{thm:cheb}. Earlier, before finding this argument, we had shown with the help of a computer that the tightness condition, after clearing denominators, is a single binary quintic form in $(\cos\alpha,\sin\alpha)$, which gives an odd number of tight orientations, and had counted exactly three for $100{,}000$ random triangles in exact arithmetic.
+
+\subsection{Parallelograms}
+After a translation a parallelogram is $T=\{\pm A,\pm B\}$ with $A,B$ linearly independent. In an orientation in which its abscissas are distinct and nonzero, put
+\[
+\sigma=\frac{x_A}{x_B},\qquad \tau=\frac{y_B}{y_A}\in\R\cup\{\infty\}.
+\]
+
+\begin{lemma}\label{lem:par-tight}
+In such an orientation $T$ is tight if and only if $\tau=G(\sigma)$, where
+\[
+G(\sigma)=\frac{5\sigma^2-1}{\sigma^3(5-\sigma^2)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Here $\omega=(x^2-x_A^2)(x^2-x_B^2)$ is even, and we take $\Omega$ odd. If $T$ is tight then $P=c\,\Omega+b$, and evaluating at $\pm A$ gives $b=0$; so $y_A=c\,\Omega(x_A)$ and $y_B=c\,\Omega(x_B)$, with $\Omega(x_A)\ne0$ (see below). Conversely, if $y_B\,\Omega(x_A)=y_A\,\Omega(x_B)$ and $y_A\ne0$, then $c=y_A/\Omega(x_A)$ works at all four points. Now $\Omega(x)=\frac{x^5}5-\frac{(x_A^2+x_B^2)\,x^3}3+x_A^2x_B^2\,x$, and a short computation gives
+\[
+\Omega(x_A)=\tfrac2{15}\,x_A^3\,(5x_B^2-x_A^2),\qquad \Omega(x_B)=\tfrac2{15}\,x_B^3\,(5x_A^2-x_B^2),
+\]
+whose ratio is $G(\sigma)$. ($\Omega(x_A)=0$ would need $x_A^2=5x_B^2$, and then $\Omega(x_B)\ne0$; in that case the condition reads $\tau=\infty=G(\sigma)$, and the argument is the same with $A$ and $B$ exchanged.)
+\end{proof}
+
+\begin{theorem}\label{thm:parallelograms}
+Every parallelogram has exactly four tight orientations modulo $\pi$.
+\end{theorem}
+
+\begin{proof}
+\emph{Both sides of the equation are circle maps.} As the orientation $\alpha$ runs once around $\R/\pi\Z$, the slope $x_A/y_A$ of the rotated vector $A$ runs once around $\RP=\R\cup\{\infty\}$, monotonically. Write $B=\beta A+\gamma JA$, where $J$ is the rotation by $\frac\pi2$; then $\gamma\ne0$, and since rotations commute with $J$, $x_B=\beta x_A-\gamma y_A$ and $y_B=\beta y_A+\gamma x_A$. Eliminating $x_A/y_A$,
+\[
+\tau=\mu(\sigma):=\frac{(\beta^2+\gamma^2)\,\sigma-\beta}{\beta\,\sigma-1},
+\]
+a M\"obius transformation of determinant $-\gamma^2<0$, which does not depend on $\alpha$. So $\sigma$ also runs once around $\RP$ as $\alpha$ runs around $\R/\pi\Z$, and the tight orientations correspond bijectively to the solutions $\sigma\in\RP$ of $G(\sigma)=\mu(\sigma)$ other than $\sigma\in\{0,\pm1,\infty\}$, where two abscissas coincide or vanish.
+
+\emph{$G$ is an increasing map of degree three.} The numerator of $G'$ is $15\sigma^2(\sigma^2-1)^2\ge0$, and in the chart $1/G$ near the poles $\sigma=\pm\sqrt5$ the derivative is nonzero. So $G\colon\RP\to\RP$ is a local homeomorphism except at the isolated points $0,\pm1,\infty$, near which it behaves like $\pm u^3$ in local coordinates, and it is everywhere orientation preserving. The value $0$ has the three preimages $\pm1/\sqrt5$ and $\infty$, so $G$ has degree $3$. The M\"obius map $\mu$ is a homeomorphism of degree $-1$.
+
+\emph{Counting.} Identify $\RP$ with $\R/\pi\Z$ by $\sigma=\tan\theta$, and lift $G$ and $\mu$ to maps $\tilde G,\tilde\mu\colon\R\to\R$. Then $\tilde G$ is strictly increasing with $\tilde G(\theta+\pi)=\tilde G(\theta)+3\pi$ and $\tilde\mu$ is strictly decreasing with $\tilde\mu(\theta+\pi)=\tilde\mu(\theta)-\pi$. So $D=\tilde G-\tilde\mu$ is strictly increasing with $D(\theta+\pi)=D(\theta)+4\pi$, and on any interval $[\theta_0,\theta_0+\pi)$ it meets $\pi\Z$ exactly four times. These are the solutions of $G=\mu$ on $\RP$.
+
+\emph{No spurious solutions.} At $\sigma=0$ we have $x_A=0$, so $y_A\ne0$ and $\mu(0)$ is finite, while $G(0)=\infty$. At $\sigma=\infty$ we have $x_B=0$, so $y_B\ne0$ and $\mu(\infty)\ne0=G(\infty)$. At $\sigma=1$, $G(1)=1$, and $\mu(1)=1$ would mean $A=B$; at $\sigma=-1$, $G(-1)=-1$, and $\mu(-1)=-1$ would mean $A=-B$.
+\end{proof}
+
+\begin{remark}
+For the square the four tight orientations are the Chebyshev positions of Theorem~\ref{thm:cheb}. In general a regular $k$-gon has exactly $k$ tight orientations modulo $\pi$, which its symmetry group reduces to two mirror images (Theorem~\ref{thm:cheb}); so the counts $3$ and $4$ for all triangles and all parallelograms are those of their regular members. We do not know which centrally symmetric hexagons have tight orientations, or how many.
+\end{remark}

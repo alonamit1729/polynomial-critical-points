@@ -1,0 +1,9 @@
+tri-eq
+tri-rti
+tri-sca
+tri-obs
+quad-rect
+quad-par
+quad-trap
+quad-gen
+reg-6

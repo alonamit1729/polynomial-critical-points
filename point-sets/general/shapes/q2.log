@@ -1,0 +1,8 @@
+tri-iso done in 24s CR angles (deg): [np.float64(-59.004), np.float64(19.004), np.float64(70.0)] max vertex error 9.1e-09
+tri-obi done in 24s CR angles (deg): [np.float64(-72.458), np.float64(-47.542), np.float64(30.0)] max vertex error 1.2e-08
+tri-rts done in 25s CR angles (deg): [np.float64(-74.328), np.float64(-36.278), np.float64(52.085)] max vertex error 8.2e-09
+quad-sq done in 26s CR angles (deg): [np.float64(-90.0), np.float64(-45.0), np.float64(0.0), np.float64(45.0)] max vertex error 1.1e-08
+quad-rho done in 28s CR angles (deg): [np.float64(-75.925), np.float64(-33.093), np.float64(33.093), np.float64(75.925)] max vertex error 1.6e-08
+quad-kite done in 31s CR angles (deg): [] max vertex error 2.3e-10
+quad-cr done in 25s CR angles (deg): [np.float64(-0.0)] max vertex error 2.9e-07
+reg-5 done in 31s CR angles (deg): [np.float64(-72.0), np.float64(-36.0), np.float64(0.0), np.float64(36.0), np.float64(72.0)] max vertex error 2.1e-08

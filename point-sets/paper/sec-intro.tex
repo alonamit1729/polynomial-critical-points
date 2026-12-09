@@ -1,0 +1,75 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+The following problem was posed on Quora by Nikola Topalov.
+
+\begin{quote}
+\emph{Let $P\in\R[x]$ be a polynomial of degree $n\ge 4$ whose $n-1$ local extremum points form the vertices of a regular $(n-1)$-gon of unit side length. Determine the leading coefficient of $P$.}
+\end{quote}
+
+It is not obvious that such polynomials exist, or that the leading coefficient is determined. Both are true. The derivative is a rescaled Chebyshev polynomial, the polygon has to sit in one specific orientation, and the leading coefficient is $\pm\frac{(n-2)\,2^{n-2}}{n-1}\big(2\sin\frac{\pi}{n-1}\big)^{n-1}$ for unit side length, or $\pm(n-2)2^{n-2}/(n-1)$ for circumradius $1$, which is the normalization we use below (Theorem~\ref{thm:intro}). The natural next question is what happens when the polygon is rotated, and then, since nothing about the answer turns out to depend on the polygon being regular, what happens for an arbitrary finite set of points.
+
+For a nonconstant real polynomial $P$ let
+\[
+\Crit(P)=\{(x,P(x)):\ P'(x)=0\}
+\]
+be the set of \emph{critical points} of its graph. A critical point is a \emph{turning point} if $P$ has a local maximum or minimum there, and a \emph{flat inflection point} otherwise.
+
+\begin{definition}\label{def:main}
+Let $T$ be a finite set of $k$ points in the plane. The set $T$ is
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{realizable} if $T=\Crit(P)$ for some polynomial $P$;
+\item \emph{strongly realizable} if moreover $P$ can be chosen so that every point of $T$ is a turning point;
+\item \emph{tightly realizable}, or simply \emph{tight}, if it is realizable by a polynomial of degree $k+1$.
+\end{itemize}
+We write $d(T)$ and $\ds(T)$ for the least degree of a realization and of a strong realization.
+\end{definition}
+
+The two functions $d$ and $\ds$, and above all how they change as $T$ moves, are the main subject of this paper.
+
+A polynomial with $k$ critical points has degree at least $k+1$, so tight sets are those for which the least degree is as small as it can possibly be. A realization of degree $k+1$ has $P'=c\prod(x-x_j)$ with simple roots, so a tight set is automatically strongly realizable, and $d(T)=\ds(T)=k+1$. In all three notions the polynomial is not allowed any critical points outside $T$. The title's ``extremal points'' has two natural readings, depending on whether flat points count; the two notions above are the two readings, and we treat both.
+
+\subsection{Existence is classical}
+A realizable set has distinct abscissas, and no two horizontal neighbours can be at the same height, because a polynomial is strictly monotone between consecutive critical points. A strongly realizable set must in addition \emph{zigzag}: its heights, listed by increasing abscissa, alternately rise and fall. These conditions are also sufficient (Theorem~\ref{thm:exist}). For strong realizability this is the theorem of Wolibner~\cite{wolibner}, Kammerer~\cite{kammerer} and Young~\cite{young} on piecewise monotone polynomial interpolation, and the version with flat points follows from the same argument. So existence is not our subject. Our subject is the least degree, about which the classical literature has order-of-magnitude bounds over classes of data (Section~\ref{sec:related}).
+
+\subsection{Rotation}
+All three notions, and both least degrees, are unchanged by the maps $(x,y)\mapsto(ax+b,cy+e)$ with $ac\ne0$ (Lemma~\ref{lem:invariance}). These include translations, reflections in either axis and independent horizontal and vertical stretches. Given a figure in the plane up to similarity, the one parameter that remains interesting is therefore its orientation, and we study $d(T_\alpha)$ and $\ds(T_\alpha)$ as functions of the rotation angle $\alpha$. The answer is a staircase. Figure~\ref{fig:staircases} shows it for regular polygons, and Figure~\ref{fig:general} for random sets.
+
+\subsection{Main results}
+\noindent\emph{Part I: general point sets.}
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Zigzags in every direction} (Section~\ref{sec:existence}). A set zigzags in almost every direction, and so is strongly realizable in almost every orientation, exactly when it is an affine image of a regular polygon whose chord directions leave no gap wider than $90^\circ$ (Theorem~\ref{thm:allzigzag}). With rational coordinates this is possible only for $3$, $4$ or $6$ points.
+\item \emph{Tight sets} (Section~\ref{sec:tight}). $T$ is tight if and only if $y_j=c\,\Omega(x_j)+b$, where $\Omega'=\prod_j(x-x_j)$; over any abscissas they form a two-parameter family. A configuration of four or more points generically has no tight orientation. Every triangle has exactly three tight orientations per half-turn, one with each vertex in the middle (Theorem~\ref{thm:triangles}), and every parallelogram exactly four (Theorem~\ref{thm:parallelograms}).
+\item \emph{The first jump} (Section~\ref{sec:firstjump}). Rotating a tight set by any small angle raises $\ds$ from $k+1$ to $2k$ if $k$ is odd, and to $2k-1$ in one direction and $2k+1$ in the other if $k$ is even. The proof rests on the \emph{candidate} $H_T$, the unique polynomial of degree at most $2k-1$ that passes through the points of $T$ with slope zero at each of them. Any realization of degree at most $2k-1$ must equal $H_T$, but $H_T$ itself is a realization only when its derivative has no other real zeros. The proof also uses an explicit formula for the rate at which the leading coefficient of $H_T$ changes under rotation, which is always negative (Theorem~\ref{thm:rot}). For realizability the expensive side typically costs $2k$ instead of $2k+1$ (Proposition~\ref{prop:endflat}).
+\item \emph{The staircase} (Section~\ref{sec:degree}). On each arc of orientations where $T_\alpha$ is strongly realizable, $\ds$ is piecewise constant, the boundary between two steps belongs to the higher one, and the degree tends to infinity at both ends of the arc. It grows like a power of the horizontal distance at a collision and like the logarithm of the height ratio at an alignment (Theorems~\ref{thm:collisions} and \ref{thm:alignments}). For ordinary realizability the staircase need not be monotone (Example~\ref{ex:kite}).
+\item \emph{Symmetry} (Section~\ref{sec:symmetry}). For centrally symmetric sets each step adds a single parameter whose sign is prescribed, and steps can be blocked; for parallelograms $\ds\equiv1\pmod4$ on part of the circle (Theorem~\ref{thm:par4}).
+\end{itemize}
+
+\noindent\emph{Part II: regular polygons.}
+\begin{itemize}[leftmargin=1.5em]
+\item A regular $k$-gon is tight exactly in the Chebyshev position, where $P'\propto T_k$ (Theorem~\ref{thm:cheb}). This answers the original problem.
+\item In every other position the candidate $H_T$ has a closed form (Theorem~\ref{thm:closed}). Hence $\ds\ge2k-1$ on the whole circle, the first step of every staircase ends at an explicit algebraic number, and the steps for the triangle and the square are given by single inequalities: degree $6$ strongly realizes the triangle exactly for $0<|t|<(15-\sqrt{97})/8$, and degree $7$ the square exactly for $-3/5<t<0$, where $t=\cos k\varphi$ encodes the rotation (Theorem~\ref{thm:near0}).
+\item For the square, on one side of the Chebyshev position the degree climbs in steps of four forever; for the hexagon the jump from $13$ to $17$ skips $15$ (Proposition~\ref{prop:hex}). The degree-$17$ step of the hexagon is a sliver of width $0.002$ in $t$, which we certify. The hexagon's staircase is strikingly erratic compared with those of the triangle and the square: steps of very different widths, slivers, and degrees that are skipped. The pentagon looks regular at first, but at higher degrees it turns out to be erratic too (Observation~\ref{obs:hex}). Part of this is explained: for even $k$ each step adds a single parameter with a prescribed sign, so a step can be blocked entirely (Lemma~\ref{lem:block}). A heuristic argument suggests where the irregularity comes from (Section~\ref{sec:staircases}). But we do not fully understand why some staircases are regular and others are not.
+\item The steps near a degenerate position shrink like $1/d$ or $1/d^2$, depending on whether the colliding vertices lie inside the range of abscissas or at its end; for the square on one side we prove $\varphi_d\,d\to\pi$ (Theorem~\ref{thm:pi}).
+\end{itemize}
+
+Section~\ref{sec:random} considers large random sets: the expected least degree is infinite for $k\ge4$, and strong realizability has probability about $4(2/\pi)^{k+1}$. Open questions are collected in Section~\ref{sec:questions}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.92\linewidth]{fig-staircases.pdf}
+\caption{The least degree $\ds$ of a strong realization of a rotated regular $k$-gon, against $t=\cos k\varphi$, which encodes the rotation (Section~\ref{sec:cheb}); computed up to degree $16$--$19$. The isolated orange dot at $t=0$ is the tight Chebyshev position. Steps are open: at each crossover (open circle) the polynomial of the lower degree acquires a flat point outside the polygon, and the crossover belongs to the next step (filled dot). For odd $k$ the staircase is symmetric; for even $k$ it is not. The inset magnifies $0.4945\le t\le0.4995$ for the hexagon, where degree $13$ gives way to degree $17$ at $t\approx0.49588$ and degree $17$ to degree $19$ at $t\approx0.49798$.}
+\label{fig:staircases}
+\end{figure}
+
+\subsection{Related work}\label{sec:related}
+Piecewise monotone interpolation asks for a polynomial through prescribed points that is monotone between consecutive ones; its existence is the theorem of Wolibner, Kammerer and Young cited above. Passow and Raymon~\cite{passowraymon} bounded the least degree $N$ of such an interpolant in terms of the largest slope $M$ and the smallest height difference $\Delta$ of the data, showing in particular that for monotone data $N$ lies between constant multiples of $M/\Delta$ over suitable classes. Passow~\cite{passow76} improved the upper bound for monotone data; his construction is built from pieces $a\int_0^x t^r(1-t)^r\,dt+y_1$, which in our language are two-point tight polynomials with critical points of multiplicity $r$. Iliev~\cite{iliev80} proved that for monotone data with gaps at least $c_0/n$ the degree is at most $c\,n\log(e+A/B)$ and that this is sharp in order; Theorem~\ref{thm:alignments} is a two-sided analogue for alternating and mixed data at fixed abscissas. Further estimates are due to Nikol\v{c}eva~\cite{nikolceva}, Iliev~\cite{iliev78} and Precup~\cite{precup82,precup86}. Ryabichev and Shcherbakov~\cite{ryabichev} study a different link between polynomials and regular polygons: the roots of the polynomial are the abscissas of the vertices of a regular $n$-gon, and the abscissas of its critical points are related to circles centred at the polygon's centre; they use the same description of the abscissas of a rotated regular polygon as the roots of $T_n-\text{const}$ that underlies Lemma~\ref{lem:distinct}. The opposite constraint, polynomials with prescribed critical \emph{values} and free critical points, goes back to Kempner~\cite{kempner} and Davis~\cite{davis}, and the combinatorics of their shapes was studied by Arnold~\cite{arnold}.
+
+We have not found in the literature the exact least degree of specific sets, tight sets as an object, the candidate of degree $2k-1$ and the first-jump theorem, the dependence on rotation, the counts of tight orientations, or the polygon results of Part~II.
+
+\subsection{Conventions and companion}
+Throughout, $T=\{(x_1,y_1),\dots,(x_k,y_k)\}$ with $k\ge2$; when the abscissas are distinct we order them, $x_1<\dots<x_k$, and put
+\[
+\omega(x)=\prod_{j=1}^k(x-x_j),\qquad \Omega'=\omega,\qquad I_i=[x_i,x_{i+1}],\qquad \Delta_i=y_{i+1}-y_i\quad(1\le i<k).
+\]
+We write $T_\alpha$ for $T$ rotated counterclockwise by $\alpha$. Since the rotation by $\pi$ is the map $(x,y)\mapsto(-x,-y)$, which preserves all our notions, orientations are taken modulo $\pi$. An interactive companion that draws the polynomials and staircases of Part~II is at \url{https://affinemess.com/regular-polygon-polynomials.html}.

@@ -1,0 +1,90 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\RP}{\mathbb{RP}^1}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\Crit}{Crit}
+\DeclareMathOperator{\Cin}{Cin}
+\newcommand{\ds}{d_s}
+\newcommand{\Sk}{S}
+
+\title{Point sets as extremal points of polynomials}
+\author{Alon Amit}
+\author{Claude Fable 5.2}
+\author{Claude Opus 5.5}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Given a finite set $T$ of points in the plane, when is $T$ exactly the set of points at which the graph of a real polynomial is flat, and what is the least degree of such a polynomial? We call $T$ \emph{realizable} if it is the full set of critical points $\{(x,P(x)):P'(x)=0\}$ of some polynomial $P$, \emph{strongly realizable} if moreover every point of $T$ is a local maximum or minimum, and \emph{tightly realizable} if this happens in the least conceivable degree, $k+1$ for a set of $k$ points. Existence is classical in a slightly different guise: $T$ is realizable if and only if its abscissas are distinct and no two horizontal neighbours are level, and strongly realizable if and only if its heights zigzag. Our subject is the least degree. We describe the tight sets explicitly, prove that every triangle has exactly three tight orientations and every parallelogram exactly four, and show that the least degree, as a function of the orientation of $T$, is a step function that jumps at every tight orientation in a way determined by a single explicit derivative: to $2k$ for $k$ odd, and to $2k-1$ on one side and $2k+1$ on the other for $k$ even. We bound how fast it grows at collisions and alignments, show that for centrally symmetric sets it can climb in steps of four, and that without the strong condition it need not even be monotone. Regular polygons are the case in which everything is explicit: they are tight exactly in the Chebyshev position, which answers the problem that started this work, and in every other position the unique candidate of degree $2k-1$ has a closed form, which gives the first steps of the staircase exactly. Extensive computations, based on semidefinite programming and certified in exact or high-precision arithmetic where it matters, map the staircases and raise a number of questions.
+\end{abstract}
+
+\maketitle
+
+\input{sec-intro}
+
+\part*{Part I. General point sets}
+\input{sec-framework}
+\input{sec-existence}
+\input{sec-tight}
+\input{sec-degree}
+\input{sec-firstjump}
+\input{sec-symmetry}
+
+\part*{Part II. Regular polygons}
+\input{sec-chebyshev}
+\input{sec-closed}
+\input{sec-staircases}
+\input{sec-asymptotics}
+\input{sec-random}
+
+\appendix
+\input{sec-appendix}
+
+\section*{Acknowledgments}
+We thank Nikola Topalov, who posed on Quora the question about regular polygons with which this work began, and OpenAI's Dot for the argument behind Theorem~\ref{thm:allzigzag}.
+
+\section*{A note on authorship}
+This work began with a problem posed on Quora and grew through a long collaboration between a mathematician and two language models made by Anthropic. Alon Amit posed the questions, chose the definitions and the direction of the work, and is responsible for the paper. Claude Opus 5.5 carried out the first computations and the exact crossovers for the triangle and the square, built the companion applets, and found the counts of tight orientations for triangles and parallelograms. Claude Fable 5.2 worked out most of the general theory of Part~I, the closed form of the candidate polynomial, the blocking and asymptotic results, and the large-scale computations. Both models drafted text. Statements that rest on computation are labelled as such: results called Observation are numerical, and every proof that relies on a computer says so.
+
+\bibliographystyle{amsplain}
+\begin{thebibliography}{99}
+\bibitem{arnold} V.~I. Arnold, \emph{Snake calculus and the combinatorics of the Bernoulli, Euler and Springer numbers of Coxeter groups}, Russian Math.\ Surveys \textbf{47} (1992), no.~1, 1--51.
+\bibitem{davis} C.~Davis, \emph{Extrema of a polynomial}, Amer.\ Math.\ Monthly \textbf{64} (1957), 679--680.
+\bibitem{iliev78} G.~L. Iliev, \emph{Partially monotone interpolation}, Serdica \textbf{4} (1978), 267--276.
+\bibitem{iliev80} G.~L. Iliev, \emph{Exact estimates for monotone interpolation}, J.\ Approx.\ Theory \textbf{28} (1980), 101--112.
+\bibitem{kammerer} W.~J. Kammerer, \emph{Polynomial approximations to finitely oscillating functions}, Math.\ Comp.\ \textbf{15} (1961), 115--119.
+\bibitem{kempner} A.~J. Kempner, \emph{On the shape of polynomial curves}, T\^ohoku Math.\ J.\ \textbf{37} (1933), 347--362.
+\bibitem{nikolceva} M.~G. Nikol\v{c}eva, \emph{Monotone interpolation and its application to parametric approximation} (Russian), C.\ R.\ Acad.\ Bulgare Sci.\ \textbf{29} (1976), 469--472.
+\bibitem{passow76} E.~Passow, \emph{An improved estimate of the degree of monotone interpolation}, J.\ Approx.\ Theory \textbf{17} (1976), 115--118.
+\bibitem{passowraymon} E.~Passow and L.~Raymon, \emph{The degree of piecewise monotone interpolation}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{48} (1975), 409--412.
+\bibitem{precup82} R.~Precup, \emph{Estimates of the degree of comonotone interpolating polynomials}, Anal.\ Num\'er.\ Th\'eor.\ Approx.\ \textbf{11} (1982), 139--145.
+\bibitem{precup86} R.~Precup, \emph{New estimates of the degree of the comonotone interpolating polynomials}, Anal.\ Num\'er.\ Th\'eor.\ Approx.\ \textbf{15} (1986), 65--68.
+\bibitem{ryabichev} A.~Ryabichev and K.~Shcherbakov, \emph{Roots of polynomials and tangents of circles} (Russian), arXiv:2401.12394 (2024).
+\bibitem{wolibner} W.~Wolibner, \emph{Sur un polyn\^ome d'interpolation}, Colloq.\ Math.\ \textbf{2} (1951), 136--137.
+\bibitem{young} S.~W. Young, \emph{Piecewise monotone polynomial interpolation}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{73} (1967), 642--643.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,126 @@
+\section{The candidate in closed form, and the first steps}\label{sec:closed}
+
+For regular polygons the candidate $H_T$ of Proposition~\ref{prop:family} can be written down in every position. We use the Chebyshev polynomials of the second kind, $U_n(\cos\theta)=\sin(n+1)\theta/\sin\theta$, and put
+\[
+c_t=\frac{(k+1)(k-1+t^2)}{k}.
+\]
+
+\begin{theorem}\label{thm:closed}
+For $|t|<1$ and $\Sk\ne0$ the candidate for $\Pi$ is
+\[
+H_t(x)=\frac{T_{k-1}(x)-t\,x}{\Sk}+\frac{\big(T_k(x)-t\big)\big(k\,t\,T_{k-1}(x)-(k-1+t^2)\,x\big)}{k\,\Sk^3},
+\]
+and
+\begin{equation}\label{eq:gt}
+H_t'=(T_k-t)\,g_t,\qquad g_t(x)=\frac{(2k-1)\,t\,U_{k-2}(x)-c_t}{\Sk^3}.
+\end{equation}
+In particular the leading coefficient of $H_t$ is $2^{2k-3}\,t/\Sk^3$, which vanishes only for $t=0$, and every polynomial $P$ with $P(x_j)=y_j$ and $P'(x_j)=0$ for all $j$ is of the form $H_t+(T_k-t)^2h$.
+\end{theorem}
+
+\begin{proof}
+\emph{Values.} Since $k\theta_j\equiv k\varphi$, $T_{k-1}(x_j)=\cos(k\theta_j-\theta_j)=t\,x_j+\Sk\,y_j$, so the first term of $H_t$ equals $y_j$ at $x_j$, and the second vanishes there.
+
+\emph{Derivative.} Put $m=t\,T_{k-1}-(k-1+t^2)\,x/k$, so that $\Sk^3H_t=\Sk^2(T_{k-1}-tx)+(T_k-t)\,m$. Write $x=\cos\theta$, $c=\cos k\theta$, $e=\sin k\theta$, and use $\sin\theta\,T_n'(\cos\theta)=n\sin n\theta$, $\Sk^2=1-t^2$, $\sin(k-1)\theta=e\cos\theta-c\sin\theta$, $\cos(k-1)\theta=c\cos\theta+e\sin\theta$ and $e^2=1-c^2$. A direct expansion gives
+\[
+\sin\theta\,\Big[\Sk^2\big(T_{k-1}'-t\big)+T_k'\,m\Big]=(c-t)\Big[k\,t\,e\cos\theta-\big(k\,t\,c+k-1+t^2\big)\sin\theta\Big].
+\]
+Dividing by $\sin\theta$ and using $k\,e/\sin\theta=T_k'$,
+\[
+\Sk^3H_t'=(T_k-t)\Big[t\,x\,T_k'-k\,t\,T_k-(k-1+t^2)+m'\Big].
+\]
+Now $x\,T_k'-k\,T_k=k\,(x\,U_{k-1}-T_k)=k\,U_{k-2}$ and $T_{k-1}'=(k-1)\,U_{k-2}$, so the bracket is $(2k-1)\,t\,U_{k-2}-(k-1+t^2)(1+\frac1k)$, which is \eqref{eq:gt}. The leading coefficient follows from those of $T_k$ and $T_{k-1}$, which are $2^{k-1}$ and $2^{k-2}$, and the last statement is Proposition~\ref{prop:family}.
+\end{proof}
+
+The identity \eqref{eq:gt} was also verified symbolically for $3\le k\le12$. Two consequences are immediate: $\ds(t)\ge2k-1$ for \emph{every} $t\ne0$, not only near $0$, by Proposition~\ref{prop:family}(a); and the sign of the strong realizations is fixed. For $\varphi\in(0,\pi/k)$ the rightmost vertex is the one at angle $\varphi$, in the upper half-plane, and by Lemma~\ref{lem:alternation} its neighbour is in the lower half; so the rightmost point is a maximum, $P'<0$ beyond it, and
+\begin{equation}\label{eq:sign}
+g<0\quad\text{on }\R\ \text{ for every strong realization } P'=(T_k-t)\,g .
+\end{equation}
+
+Define the constants
+\[
+\mu_k=-\min_{x\in\R}U_{k-2}(x)\quad(k\text{ even}),\qquad
+\rho_k=\inf_{\nu\ge0}\ \max_{x\in\R}\big[U_{k-2}(x)-\nu\,U_{k-1}(x)\big]\quad(k\text{ odd}),
+\]
+and for $\kappa>0$ let $\tau(\kappa)$ be the smaller root of $(k+1)\,t^2-k(2k-1)\,\kappa\,t+(k+1)(k-1)$.
+
+\begin{theorem}\label{thm:near0}
+Let $t\ne0$, $|t|<1$.
+\begin{enumerate}[label=(\alph*)]
+\item $\ds(t)\ge2k-1$. If $k$ is odd, $\ds(t)\ge2k$. If $k$ is even and $t>0$, $\ds(t)\ge2k+1$.
+\item If $k$ is odd, then $\ds(t)=2k$ if and only if $|t|<\tau(\rho_k)$.
+\item If $k$ is even and $t<0$, then $\ds(t)=2k-1$ if and only if $|t|<\tau(\mu_k)$.
+\item If $k$ is even, then $\ds(t)=2k+1$ for all sufficiently small $t>0$. For $k=4$ this holds exactly for $0<t<\tau_9$, the root in $(0,1)$ of $75t^4-616t^3-1902t^2-280t+675$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The first statement is Proposition~\ref{prop:family}(a) with Theorem~\ref{thm:closed}, and odd $k$ needs even degree. For even $k$ and $t>0$ the leading coefficient of $g_t$ is positive, contradicting \eqref{eq:sign}; the next admissible degree is $2k+1$.
+
+(b) The candidates of degree at most $2k$ are $H_t+\lambda(T_k-t)^2$, with $g=g_t+2\lambda T_k'=g_t+2\lambda k\,U_{k-1}$. By \eqref{eq:sign} we need, for some real $\lambda'$,
+\[
+(2k-1)\,t\,U_{k-2}(x)+\lambda'\,U_{k-1}(x)<c_t\qquad\text{for all }x .
+\]
+For $t>0$ this is possible if and only if $(2k-1)\,t\,\rho_k<c_t$; here $\lambda'\le0$ is necessary, since $U_{k-1}$ has even degree and positive leading coefficient. For $t<0$ substitute $x\mapsto-x$, under which $U_{k-2}$ is odd and $U_{k-1}$ even. The inequality $(2k-1)|t|\rho_k<c_t$ reads $(k+1)t^2-k(2k-1)\rho_k|t|+(k+1)(k-1)>0$; the product of the roots is $k-1>1$, so for $|t|<1$ it holds exactly when $|t|<\tau(\rho_k)$.
+
+(c) Now $H_t$ itself must be a strong realization, i.e.\ $g_t<0$ on $\R$, i.e.\ $(2k-1)|t|\,\big(-U_{k-2}(x)\big)<c_t$ for all $x$, i.e.\ $(2k-1)|t|\mu_k<c_t$.
+
+(d) By Lemma~\ref{lem:odd} we may take $P$ odd, so the candidates of degree at most $2k+1$ are $H_t+b\,x\,(T_k-t)^2$, with $g=g_t+b\,K$, $K=2x\,T_k'+T_k-t$. The polynomial $K$ is even of degree $k$ with positive leading coefficient, hence bounded below. At $t=0$, $\Sk^3g_0=-c_0<0$ is constant, so for a small fixed $b<0$ the polynomial $g_0+bK$ is negative on $\R$ and of exact degree $k$; this survives the perturbation to small $t$, which changes $g_t+bK$ by a polynomial of degree at most $k$ with coefficients $O(t)$.
+
+For $k=4$ put $y=x^2$ and $b=-\beta/\Sk^3$. Then
+\[
+\Sk^3g=7t\,(4y-1)-\tfrac54(3+t^2)-\beta\,(72y^2-40y+1-t),\qquad\beta>0 ,
+\]
+a quadratic in $y$ whose maximum is at $y=(28t+40\beta)/(144\beta)>0$. The maximum is negative if and only if
+\[
+\frac{49t^2}{18\,\beta}+\Big(\frac{41}{9}+t\Big)\beta\ <\ \frac54t^2-\frac79t+\frac{15}{4}.
+\]
+The left side has minimum $\frac{7\sqrt2}{9}\,t\sqrt{41+9t}$ over $\beta>0$, and the right side is positive, so a suitable $\beta$ exists if and only if $1568\,t^2(41+9t)<(45t^2-28t+135)^2$, that is, $75t^4-616t^3-1902t^2-280t+675>0$. This quartic is decreasing on $[0,1]$, positive at $0$ and negative at $1$.
+\end{proof}
+
+In (b), $\rho_3=1$ and $\rho_5=\frac32$, both attained at $\nu=\frac12$: indeed $1-U_1+\frac12U_2=2(x-\frac12)^2$ and $\frac32-U_3+\frac12U_4=2(x-1)^2(2x+1)^2$. In (c), $\mu_4=1$ and $\mu_6=\frac54$. Table~\ref{tab:first} lists the resulting first steps. At the end of each of them the polynomial of the lower degree survives as a limit, with a critical point outside the polygon; the two simplest cases deserve to be stated separately.
+
+\begin{corollary}[The triangle and the square]\label{cor:tri-square}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For the triangle, $\ds(t)=6$ exactly for $0<|t|<\tau=\frac{15-\sqrt{97}}8=0.64389\ldots$, the smaller root of $4t^2-15t+8$. At $|t|=\tau$ the limiting polynomial of degree $6$ has a flat inflection point at $x=\pm\frac12$.
+\item For the square, $\ds(t)=7$ exactly for $-\frac35<t<0$, and $\ds(t)\ge9$ for $t>0$ and for $t\le-\frac35$. At $t=-\frac35$ the limiting polynomial of degree $7$ is
+\[
+P(x)=-\tfrac52\,\big(15x^7-21x^5+7x^3\big),\qquad P'(x)=-\tfrac{525}{16}\,x^2\big(T_4(x)+\tfrac35\big),
+\]
+whose graph passes through the four vertices with turning points there and has a flat inflection point at the origin (Figure~\ref{fig:square}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) is Theorem~\ref{thm:near0}(b) with $\rho_3=1$; the zero of $g$ at the end is the double root of $1-U_1+\frac12U_2$. (b) is Theorem~\ref{thm:near0}(a), (c) with $\mu_4=1$, for which $\tau(1)$ is the smaller root of $5t^2-28t+15$, namely $\frac35$. At $t=-\frac35$, \eqref{eq:gt} gives $g_t=-\frac{525}{16}x^2$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.36\linewidth]{fig-square.pdf}
+\caption{The limiting polynomial of degree $7$ for the square at $t=-3/5$. Its derivative has a double root at the origin, a flat inflection point outside the square; so it realizes the square together with the origin, and the square itself needs degree $9$ there.}
+\label{fig:square}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}cllll@{}}
+\toprule
+$k$ & side & $\ds$ & end of the first step, $|t|$ & source\\
+\midrule
+3 & both & $6$ & $\frac{15-\sqrt{97}}{8}=0.643893$ & (b), $\rho_3=1$\\
+4 & $t<0$ & $7$ & $\frac35$ & (c), $\mu_4=1$\\
+4 & $t>0$ & $9$ & $0.495059$ & (d), quartic\\
+5 & both & $10$ & $\frac{45-\sqrt{1769}}{8}=0.367565$ & (b), $\rho_5=\frac32$\\
+6 & $t<0$ & $11$ & $\frac{165-\sqrt{23305}}{28}=0.440723$ & (c), $\mu_6=\frac54$\\
+6 & $t>0$ & $13$ & $0.495883$ & Proposition~\ref{prop:hex}, sextic\\
+7 & both & $14$ & $0.240298$ & (b), $\rho_7=2.216203$\\
+8 & $t<0$ & $15$ & $0.326772$ & (c), $\mu_8=1.631130$\\
+8 & $t>0$ & $17$ & $0.497392$ & numerical\\
+\bottomrule
+\end{tabular}
+\caption{The first step off the Chebyshev position, from Theorem~\ref{thm:near0}. All values agree with the semidefinite computations to the digits shown.}
+\label{tab:first}
+\end{table}
+
+For even $k$ the position $t\to-1$ is the one in which the polygon has vertical sides at its far left and right, and $t\to+1$ the one with single vertices there. So the degree is $2k-1$ when the polygon is turned from the Chebyshev position towards vertical end sides, and $2k+1$ when it is turned towards end vertices, in accordance with Theorem~\ref{thm:rot}. For even $k$ the first step on the side $t>0$ ends close to $t=\frac12$: the values for $k=4,6,8,10,12$ are $0.49506$, $0.49588$, $0.49739$, $0.49825$, $0.49876$. The binding point is close to $\cos(\pi/k)$, where $U_{k-2}=1$ and \eqref{eq:gt} changes sign at about $t=\frac12$.

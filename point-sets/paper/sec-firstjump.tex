@@ -1,0 +1,86 @@
+\section{The first jump}\label{sec:firstjump}
+
+A tight set sits at the bottom of its staircase. What happens immediately next to it is decided by the candidate $H_T$ of Proposition~\ref{prop:family}.
+
+\begin{theorem}\label{thm:near}
+Let $T_0$ be a tight set with $k\ge3$ points, $P_0'=c\,\omega_0$.
+\begin{enumerate}[label=(\alph*)]
+\item There is a neighbourhood $U$ of $T_0$ such that every zigzag $T\in U$ has $\ds(T)\le2k$ if $k$ is odd and $\ds(T)\le2k+1$ if $k$ is even.
+\item If $k$ is odd, $T\in U$ and $A(T)\ne0$, then $\ds(T)=2k$.
+\item Let $k$ be even and let $s\mapsto T_s$ be a differentiable curve of zigzags through $T_0$ with $a:=\frac{d}{ds}A(T_s)\big|_{s=0}\ne0$. Then for all small $s\ne0$,
+\[
+\ds(T_s)=\begin{cases}2k-1,& s\,a\,c>0,\\ 2k+1,& s\,a\,c<0.\end{cases}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The sign $\varepsilon$ of $g$ (Remark~\ref{rem:sign}) is locally constant on zigzags and equals $\sign c$ at $T_0$; assume $c>0$. The coefficients of $g_T$ depend continuously on $T$, and $g_{T_0}=c$, because $H_{T_0}=P_0$.
+
+(a) Let $k$ be odd. By Proposition~\ref{prop:family} with $h=\lambda$ constant, $g=g_T+2\lambda\,\omega'$ is admissible. The polynomial $\omega'$ has even degree $k-1$ and leading coefficient $k$, so it is bounded below, by $-M$ say, uniformly for $T$ near $T_0$. Fix $\lambda>0$ with $2\lambda M<c/2$. Then $c+2\lambda\omega_0'\ge c/2$ on $\R$, of exact degree $k-1$ with positive leading coefficient, and this persists under small perturbations of the nodes and of the lower coefficients. So $g>0$ and $\ds(T)\le k+1+(k-1)$. For even $k$ use $h=\lambda x$ instead: then $g=g_T+\lambda\,(2x\,\omega'+\omega)$, and $2x\omega'+\omega$ has even degree $k$ and leading coefficient $2k+1$.
+
+(b) By Proposition~\ref{prop:family}(a), $\ds(T)\ge2k-1$, and degrees of strong realizations are $\equiv k+1\pmod 2$.
+
+(c) Write $g_{T_s}=c+s\,r_s$, where $\deg r_s\le k-2$, the coefficients of $r_s$ converge as $s\to0$, and its coefficient of $x^{k-2}$ tends to $(2k-1)a\ne0$. If $s\,a>0$: on a bounded interval $|s\,r_s|<c$ for small $s$, and outside it $r_s$ has the sign of its leading term, which is that of $a$ at both ends because $k-2$ is even. So $g_{T_s}>0$, $H_{T_s}$ is a strong realization, and $\ds(T_s)=2k-1$ by Proposition~\ref{prop:family}(a). If $s\,a<0$ the leading coefficient of $g_{T_s}$ is negative, so $H_{T_s}$ is not a realization, and $\ds(T_s)\ge2k+1$; equality holds by (a).
+\end{proof}
+
+For rotations the derivative in (c) can be computed, and it never vanishes.
+
+\begin{theorem}\label{thm:rot}
+Let $T$ be a tight set with $k\ge3$ points and $P'=c\,\omega$, and let $\bar x$ be the mean of the $x_j$. Then
+\begin{equation}\label{eq:dA}
+\frac{d}{d\alpha}A(T_\alpha)\Big|_{\alpha=0}=-\sum_{j=1}^k\frac{1}{\omega'(x_j)^2}\;-\;\frac{c^2}{k^2-1}\sum_{j=1}^k(x_j-\bar x)^2\;<\;0 .
+\end{equation}
+Consequently, for all sufficiently small $\alpha\ne0$:
+\begin{enumerate}[label=(\alph*)]
+\item if $k$ is odd, $\ds(T_\alpha)=2k$;
+\item if $k$ is even, $\ds(T_\alpha)=2k-1$ when $\alpha\,c<0$, and $\ds(T_\alpha)=2k+1$ when $\alpha\,c>0$.
+\end{enumerate}
+\end{theorem}
+
+When $c>0$ the leftmost point of $T$ is a maximum and the rightmost a minimum, and a small negative $\alpha$ moves the first up and the second down. So for even $k$ the cheap direction is the one in which the two end points move apart vertically.
+
+\begin{proof}
+$A$ is invariant under translations of $T$, so we may assume $\bar x=0$ and rotate about the origin. To first order the rotation changes the data by $\delta y_j=\alpha\,x_j$ and $\delta x_j=-\alpha\,y_j$.
+
+\emph{Changing the heights.} Let $A_j$ and $B_j$ be the Hermite basis polynomials at the nodes: $A_j$ has value $1$ and slope $0$ at $x_j$, $B_j$ has value $0$ and slope $1$ there, and both vanish to second order at the other nodes. The top coefficient of $B_j=(x-x_j)\prod_{i\ne j}(x-x_i)^2/\omega'(x_j)^2$ is $\omega'(x_j)^{-2}$. Hermite interpolation reproduces the polynomial $x$, so $\sum_jx_jA_j+\sum_jB_j=x$, and comparing coefficients of $x^{2k-1}$ shows that the change of $A$ is $\alpha\sum_jx_j\,\mathrm{top}(A_j)=-\alpha\sum_j\omega'(x_j)^{-2}$.
+
+\emph{Moving the nodes.} Move $x_j$ to $x_j+\xi_j$, $\xi_j=-\alpha y_j$, keeping the heights. The new interpolant is $P+E$ with $E(x_j+\xi_j)=O(\xi^2)$ and $E'(x_j+\xi_j)=-P'(x_j+\xi_j)=-c\,\omega'(x_j)\,\xi_j+O(\xi^2)$. To first order $E=-c\sum_j\omega'(x_j)\,\xi_j\,B_j$, and since $\deg P=k+1<2k-1$ the change of $A$ is
+\[
+-c\sum_j\frac{\xi_j}{\omega'(x_j)}=\alpha\,c\sum_j\frac{y_j}{\omega'(x_j)}=\alpha\,c^2\,\Omega[x_1,\dots,x_k],
+\]
+a divided difference of order $k-1$ (constants do not contribute). With $\bar x=0$ we have $\omega=x^k+e_2x^{k-2}+\dots$ and $\Omega=\frac{x^{k+1}}{k+1}+\frac{e_2x^{k-1}}{k-1}+\dots$, where $e_2=-\frac12\sum x_j^2$. The divided difference of order $k-1$ of $x^{k+1}$ is the complete symmetric polynomial $h_2(x_1,\dots,x_k)=-e_2$, that of $x^{k-1}$ is $1$, and lower powers give $0$. Hence $\Omega[x_1,\dots,x_k]=-\frac{e_2}{k+1}+\frac{e_2}{k-1}=-\frac{\sum x_j^2}{k^2-1}$. Adding the two contributions gives \eqref{eq:dA}, and (a), (b) follow from Theorem~\ref{thm:near}, with $s=\alpha$.
+\end{proof}
+
+For the regular $k$-gon in the Chebyshev position \eqref{eq:dA} gives $-k\,2^{2k-3}$, the derivative of the closed form $A=2^{2k-3}\cos k\varphi/\sin^3k\varphi$ of Theorem~\ref{thm:closed}. For random tight sets with $3\le k\le9$ the formula agrees with finite differences to seven digits, and computed staircases show the predicted jumps, on the predicted sides: $4\to6$, $5\to7$ or $9$, $6\to10$, $7\to11$ or $13$, $8\to14$. Figure~\ref{fig:general} shows three examples.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig-general.pdf}
+\caption{Three random polynomials with all critical points real (top; the dots are the tight set $T$ of their critical points) and the least degree $\ds$ of a strong realization of $T_\alpha$ (bottom). Dotted lines: ends of the strongly realizable arc.}
+\label{fig:general}
+\end{figure}
+
+\subsection{The first jump for realizability}
+Allowing flat points changes the picture only on the expensive side, and only by one.
+
+\begin{proposition}\label{prop:endflat}
+Let $T_0$ be tight with $P_0'=c\,\omega_0$, and let $T$ range over a small neighbourhood of $T_0$ with $A(T)\ne0$.
+\begin{enumerate}[label=(\alph*)]
+\item $d(T)\ge2k$, except when $k$ is even and $\ds(T)=2k-1$, in which case $d(T)=2k-1$.
+\item Let $k$ be even. If the equation $\omega_0'(x)=\omega_0'(x_1)$ has no real solution other than $x_1$, then $d(T)\le2k$; the same holds with $x_k$ in place of $x_1$.
+\end{enumerate}
+So for even $k$, on the expensive side of Theorem~\ref{thm:rot}(b), $d=2k$ under the hypothesis of (b), while $\ds=2k+1$. For odd $k$, $d=\ds=2k$ near $T_0$.
+\end{proposition}
+
+\begin{proof}
+(a) A realization of degree at most $2k-1$ is $H_T$ (Proposition~\ref{prop:family}). Near $T_0$, $g_T$ is close to the constant $c$ on compact sets, so its real zeros, if any, are far outside $[x_1,x_k]$ and cannot be absorbed into the multiplicities at the nodes. Hence $H_T$ is a realization only if $g_T$ has no real zeros, that is, only if it is a strong realization, which requires $k$ even.
+
+(b) Let $Q$ be the unique polynomial of degree at most $2k$ with $Q(x_j)=y_j$, $Q'(x_j)=0$ for all $j$, and $Q''(x_1)=0$. For $T=T_0$ it is
+\[
+Q_0=P_0-\frac{c}{2\,\omega_0'(x_1)}\,\omega_0^2,\qquad Q_0'=c\,\omega_0\Big(1-\frac{\omega_0'(x)}{\omega_0'(x_1)}\Big).
+\]
+The last factor vanishes simply at $x_1$, because $\omega_0''(x_1)\ne0$ (the zeros of $\omega_0''$ lie between those of $\omega_0'$, hence inside $(x_1,x_k)$), and by hypothesis nowhere else. So $Q_0'=\omega_{0,m}\,g$ with $m=(2,1,\dots,1)$ and $g$ of exact degree $k-2$ without real zeros. This persists for $T$ near $T_0$, since $Q$ depends continuously on $T$ and $\deg Q=2k$ exactly; so $Q$ realizes $T$ with the leftmost point flat. For odd $k$ the hypothesis always fails, since $\omega_0'$ has even degree and positive leading coefficient while $\omega_0'(x_1)>0$.
+\end{proof}
+
+The hypothesis of (b) holds at one end at least for the square, the hexagon and the octagon in the Chebyshev position, and for six random tight sets with $4$ or $6$ points; in each case the computed least degree $d$ just off the tight position is $2k$ on the expensive side and $2k-1$ on the cheap side (Figure~\ref{fig:both}).

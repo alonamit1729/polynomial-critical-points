@@ -1,0 +1,52 @@
+\section{Central symmetry}\label{sec:symmetry}
+
+Let $T$ be centrally symmetric about the origin, with $k$ even. Rotations preserve this.
+
+\begin{lemma}\label{lem:odd}
+If $P$ strongly realizes $T$ in degree $D$, then so does the odd polynomial $\frac12\big(P(x)-P(-x)\big)$, in degree at most $D$. The candidate $H_T$ is odd.
+\end{lemma}
+
+\begin{proof}
+$\omega$ is even, so $\tilde P(x)=-P(-x)$ has $\tilde P'(x)=\omega(x)\,g(-x)$; it realizes $-T=T$, and $g(-x)$ has the same sign as $g$. The mean of two strong realizations with $g$ of the same sign is a strong realization. $H_T$ is odd by uniqueness.
+\end{proof}
+
+So we may restrict to odd realizations, $P=H_T+\omega^2\,x\,\eta(x^2)$. In the variable $y=x^2$, with $W(y)=\omega(\sqrt y)$ and $G_0(y)=g_T(\sqrt y)$ (both are polynomials in $y$, since $\omega$ and $g_T$ are even), \eqref{eq:gh} becomes
+\begin{equation}\label{eq:K}
+g=G_0+K[\eta],\qquad K[\eta]=\big(W+4yW'\big)\,\eta+2yW\,\eta',
+\end{equation}
+where $'$ now denotes $d/dy$, and we need $\varepsilon\,g>0$ on $[0,\infty)$. Say that \emph{level $j$} is feasible if this holds for some $\eta$ of degree less than $j$; level $j$ corresponds to strong realizations of degree at most $2k-1+2j$. The polynomial $K[y^i]$ has degree $\frac k2+i$ and leading coefficient $2i+2k+1>0$. So each increase of the degree by $2$ adds a single parameter, the coefficient $b$ of $y^j$ in $\eta$, and if $\varepsilon\,g$ is to be positive for large $y$ that parameter must satisfy $\varepsilon b\ge0$ once $\frac k2+j$ exceeds the degree of everything else. For sets without symmetry each step adds two parameters, one of them free.
+
+\begin{lemma}[Blocking]\label{lem:block}
+Take $\varepsilon=-1$. Let $\nu$ be a finite positive measure on $[0,\infty)$ with $\int K[y^i]\,d\nu=0$ for $0\le i<j$ and $\int G_0\,d\nu>0$. Then level $j$ is infeasible. If moreover $\int K[y^j]\,d\nu\le0$, then level $j+1$ is infeasible as well.
+\end{lemma}
+
+\begin{proof}
+If $g=G_0+K[\eta]<0$ with $\deg\eta<j$, then $0>\int g\,d\nu=\int G_0\,d\nu>0$. If $\eta=\eta_0+b\,y^j$ with $\deg\eta_0<j$, then, since $\deg G_0\le\frac k2-1$, the coefficient of $y^{k/2+j}$ in $g$ is $(2k+2j+1)\,b$, so $g<0$ forces $b\le0$, and then $0>\int g\,d\nu=\int G_0\,d\nu+b\int K[y^j]\,d\nu\ge\int G_0\,d\nu>0$.
+\end{proof}
+
+For a point mass at $y^*$ the hypotheses read: $y^*$ is a root of $K_1:=W+4yW'$, $G_0(y^*)>0$, and, since $K[y](y^*)=y^*\big(K_1(y^*)+2W(y^*)\big)$, the extra condition for $j=1$ is $W(y^*)\le0$. This is how the hexagon's jump from $13$ to $17$ is proved (Proposition~\ref{prop:hex}).
+
+\subsection{Parallelograms}
+Let $T=\{\pm(s,a),\pm(c,b)\}$ with $0<s<c$ be a zigzag; so $a(b-a)<0$. Put $W(x)=(x^2-s^2)(x^2-c^2)$ and, for even polynomials $q\ge0$,
+\[
+\Lambda_1(q)=\int_0^s|W|\,q\,dx,\qquad\Lambda_2(q)=\int_s^c|W|\,q\,dx,\qquad R(q)=\frac{\Lambda_2(q)}{\Lambda_1(q)},\qquad r^*=\frac{|b-a|}{|a|}.
+\]
+An odd $P$ with $P'=\pm W q$ satisfies $P(s)=a$ and $P(c)=b$ if and only if $\Lambda_1(q)=|a|$ and $\Lambda_2(q)=|b-a|$; since $q$ may be scaled, $T$ is strongly realizable in degree at most $5+2m$ if and only if $r^*=R(q)$ for some even $q>0$ of degree at most $2m$. In particular $T$ is tight exactly when $r^*=R(1)$.
+
+\begin{theorem}\label{thm:par4}
+If $r^*<R(1)$, then degrees $4a+5$ and $4a+7$ strongly realize $T$ for exactly the same $a\ge0$. Consequently
+\[
+\ds(T)\equiv1\pmod 4 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $q>0$ be even of degree at most $4a+2$ with $R(q)=r^*$. An even polynomial that is nonnegative on $\R$ is of the form $q=\sum_iA_i(x^2)^2+x^2\sum_iB_i(x^2)^2$ (Markov--Luk\'acs), here with $\deg A_i,\deg B_i\le a$. Put $q'=\sum_iA_i(x^2)^2+s^2\sum_iB_i(x^2)^2$, which has degree at most $4a$ and is positive wherever $q$ is, since $q'$ vanishes only at common zeros of all $A_i(x^2)$ and $B_i(x^2)$, where $q$ vanishes too. On $(0,s)$ we have $x^2<s^2$ and on $(s,c)$ we have $x^2>s^2$, so $\Lambda_1(q')\ge\Lambda_1(q)$ and $\Lambda_2(q')\le\Lambda_2(q)$, whence $R(q')\le r^*<R(1)$. On the segment $(1-\lambda)\,q'+\lambda$, $0\le\lambda\le1$, all polynomials are positive and the ratio moves continuously from $R(q')$ to $R(1)$; so it equals $r^*$ somewhere, in degree at most $4a$. So a strong realization of degree $4a+7$ yields one of degree $4a+5$, and the least degree is $\equiv1\pmod4$.
+\end{proof}
+
+Since $r^*=R(1)$ exactly at the tight orientations, the sign of $r^*-R(1)$ is constant on each arc between consecutive tight orientations, collisions and alignments. On the arcs where $r^*<R(1)$, polynomials $q$ with odd-degree factors $x^2B(x^2)^2$ never help, and the degree climbs in steps of four; the reason is that the colliding vertices are at $\pm s$, next to the centre, the solution has to put as much of its weight as possible between them, and $x^2B(x^2)^2$ is small exactly there. On the other arcs the analogous statement fails, and in the examples we computed every step counts. For the square, $r^*<R(1)$ on one side of each Chebyshev position and $r^*>R(1)$ on the other (Theorem~\ref{thm:square-steps}).
+
+As a check, the parallelogram $\pm(s,-1)$, $\pm(1,\frac12)$ is tight near $s=0.41$; for smaller $s$ the computed degrees are $9$, $13$, $17$, $21$, $25$, $29$, and for larger $s$ they are $7$, $9$, $11$, $13$, $15$, $\dots$.
+
+\subsection{Flat end points fill the gaps}
+For realizability the restriction to odd polynomials is no longer available in general, and the blocking disappears. Near the square's Chebyshev position, on the side where $\ds$ takes the values $9,13,17,21,25$, the least degree $d$ takes the values $8,9,11,13,15,17,19,21,23,25,27$: degree $8$ has one outer vertex flat, and degrees $11,15,19,\dots$ have both outer vertices flat (computed on a grid of $60$ values of $t$; Figure~\ref{fig:both}). The solutions with both outer vertices flat have their own one-ratio problem, with $(x^2-c^2)^2$ in the weight, to which the argument of Theorem~\ref{thm:par4} does not apply.

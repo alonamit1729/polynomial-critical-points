@@ -1,0 +1,106 @@
+\section{The least degree as a function of the configuration}\label{sec:degree}
+
+\subsection{Steps}
+
+\begin{proposition}\label{prop:open}
+Let $\ds(T_0)=D\ge2k-1$. Then every configuration $T$ close enough to $T_0$ is strongly realizable in degree at most $D$.
+\end{proposition}
+
+\begin{proof}
+Write a strong realization of degree $D$ as $P_0'=\varepsilon\,\omega g_0$ with $g_0>0$ on $\R$, and put $D'=D-1-k\ge k-2$, which is even. We first arrange that $\deg g_0=D'$. If $D=2k-1$, then $P_0=H_{T_0}$ has exact degree $2k-1$ and $\deg g_0=k-2=D'$ already. If $D\ge2k$, then $D'>k-2$; let $q=(1+x^2)^{D'/2}-r$, where $r$ is the polynomial of degree at most $k-2$ with the same moments as $(1+x^2)^{D'/2}$ (Lemma~\ref{lem:surjective}). Then $q$ has degree $D'$, leading coefficient $1$ and zero moments. Since $q(x)\ge\frac12|x|^{D'}$ for $|x|\ge X_0$, and $g_0\ge c>0$ on $[-X_0,X_0]$, the polynomial $g_0+\eta q$ is positive for small $\eta>0$; it has exact degree $D'$ and the same moments as $g_0$. Now by Lemma~\ref{lem:surjective} the moment map $L_T$ on polynomials of degree at most $D'$ is surjective, with a right inverse depending continuously on $T$. So for $T$ near $T_0$ there is $g=g_0+\delta g$ with $L_T(g)=(|\Delta_i(T)|)_i$ and $\delta g$ small in coefficients. A polynomial of exact even degree $D'$ that is positive on $\R$ stays positive under small perturbations of its coefficients; so $g>0$. The sign $\varepsilon$ is locally constant, so $P=y_1+\varepsilon\int_{x_1}^x\omega g$ is a strong realization of $T$.
+\end{proof}
+
+The same argument applies to realizations with fixed multiplicities. The hypothesis $D\ge2k-1$ cannot be dropped: a tight set has $\ds=k+1$ and is surrounded by sets with $\ds\ge2k-1$ (Section~\ref{sec:firstjump}). Thus, away from the configurations with $\ds<2k-1$, the least degree $\ds$ is upper semicontinuous: each set $\{\ds\le D\}$ is open, and at the boundary between two steps the configuration belongs to the higher one. The reason is visible in the proof of the converse: as $T$ approaches the end of a step, the positive polynomial $g$ of the lower degree acquires a real zero, that is, the limiting polynomial has a critical point outside $T$, typically a flat inflection point (Theorem~\ref{thm:near0}, Figure~\ref{fig:staircases}).
+
+\begin{theorem}\label{thm:staircase}
+Let $T$ be a finite set. On every arc of orientations on which $T_\alpha$ is strongly realizable, $\alpha\mapsto\ds(T_\alpha)$ is piecewise constant with finitely many values on every compact subarc, and it tends to infinity at both ends of the arc. The same holds for $d(T_\alpha)$ on every arc on which $T_\alpha$ is realizable.
+\end{theorem}
+
+\begin{proof}
+For each $D$ the set of $\alpha$ at which $T_\alpha$ is strongly realizable in degree at most $D$ is defined by a first-order formula over the reals in $(\cos\alpha,\sin\alpha)$, so it is semialgebraic, a finite union of points and intervals. The proof of Theorem~\ref{thm:exist} shows that the moment vector lies in the interior of the image cone, and the image of finitely many polynomials spanning a small simplex around it varies continuously with $\alpha$; so every $\alpha_0$ in the arc has a neighbourhood on which the degree is bounded. By compactness finitely many values occur on a compact subarc. At an end of the arc, Theorems~\ref{thm:collisions} and \ref{thm:alignments} below give $\ds\to\infty$ and $d\to\infty$.
+\end{proof}
+
+\subsection{Growth at a collision}
+Let $\delta_i=x_{i+1}-x_i$ and $\operatorname{osc}(T)=\frac12(\max_jy_j-\min_jy_j)$.
+
+\begin{theorem}\label{thm:collisions}
+For every realizable $T$ and every $i$,
+\[
+d(T)^2\ \ge\ \frac{|\Delta_i|\,(x_k-x_1)}{2\operatorname{osc}(T)\,\delta_i}
+\qquad\text{and}\qquad
+d(T)\ \ge\ \frac{|\Delta_i|}{\operatorname{osc}(T)\,\delta_i}\ \min_{x\in I_i}\sqrt{(x-x_1)(x_k-x)} .
+\]
+\end{theorem}
+
+\begin{proof}
+A realization is monotone between consecutive points of $T$, so after subtracting a constant it is bounded by $\operatorname{osc}(T)$ on $[x_1,x_k]$, and by the mean value theorem $|P'|\ge|\Delta_i|/\delta_i$ somewhere in $I_i$. The inequalities of Markov and Bernstein for $P'$ on $[x_1,x_k]$ give the two bounds.
+\end{proof}
+
+The second bound is the stronger one when the colliding pair lies strictly inside the range of the abscissas: there the degree grows at least like $1/\delta$, against $1/\sqrt\delta$ at the ends. Both rates occur (Section~\ref{sec:asymptotics}).
+
+\subsection{Growth at an alignment}
+For fixed abscissas the degree is governed by the \emph{height ratio}
+\[
+\rho(T)=\max_{i,j}\frac{|\Delta_i|}{|\Delta_j|}\ \ge1 .
+\]
+
+\begin{theorem}\label{thm:alignments}
+Fix $x_1<\dots<x_k$. There are positive constants $c_1,C_1,C_2$, depending continuously on the abscissas, such that for every zigzag $T$ with these abscissas
+\[
+c_1\log\rho(T)-C_1\ \le\ d(T)\ \le\ \ds(T)\ \le\ C_2\big(1+\log\rho(T)\big),
+\]
+and the lower bound holds for every realizable $T$ with these abscissas. In particular, if two neighbours approach the same height while the abscissas stay apart, the least degree tends to infinity, but only logarithmically.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} Let $P$ be a realization of degree $d$ and $p=P'$, a polynomial of degree $d-1$ of constant sign on each $I_i$, so that $\int_{I_i}|p|=|\Delta_i|$. Let $I_i'$ be the middle half of $I_i$. Nikolskii's inequality gives $\sup_{I_i'}|p|\le\frac{d^2}{|I_i'|}\int_{I_i'}|p|$, and Chebyshev's inequality for the growth of polynomials outside an interval gives $\sup_{[x_1,x_k]}|p|\le K^d\sup_{I_i'}|p|$, with $K$ depending only on the position of $I_i'$ in $[x_1,x_k]$. Hence $|\Delta_j|\le|I_j|\,K^d\,\frac{d^2}{|I_i'|}\,|\Delta_i|$ for all $i,j$, that is, $\rho(T)\le C\,d^2K^d$.
+
+\emph{Upper bound.} Put $w_i=|\int_{I_i}\omega|$ and $v_i=|\Delta_i|/w_i$; then $\max v/\min v\le\rho(T)\cdot\max w/\min w$. Let $m_j$ and $\eta_j$ be the midpoint and half-length of $I_j$, $R=x_k-x_1$, and $g_j=\big(1-(x-m_j)^2/R^2\big)^{2N}$. On $I_i$, $i\ne j$, we have $g_j\le(1-\eta_j^2/R^2)^{2N}$, while on the middle half of $I_j$, $g_j\ge(1-\eta_j^2/(4R^2))^{2N}$. So the matrix $M_{ij}=L_i(g_j)/w_i$ satisfies $M_{ij}\le\epsilon M_{jj}$ for $i\ne j$, with $\epsilon\le Cq^N$ for some $q<1$. Write $M=(I+E)\operatorname{diag}(M_{jj})$; the system $(I+E)\mu=v$ has the solution $\mu=\sum_n(-E)^nv$, and $\mu_i\ge\min v-\frac{k\epsilon}{1-k\epsilon}\max v>0$ as soon as $\max v/\min v<(1-k\epsilon)/(k\epsilon)$. Then $g=\sum_j\mu_jM_{jj}^{-1}g_j$ satisfies $L_i(g)=|\Delta_i|$, and it is positive on $\R$, because each $g_j\ge0$ and the zeros $m_j\pm R$ of different $g_j$ are different. Its degree is $4N$, and $N=O(1+\log\rho)$ suffices.
+\end{proof}
+
+\begin{observation}\label{obs:green}
+For three points with abscissas $x_1<x_2<x_3$ and $\Delta_1\to0$, the computed least degrees fit $\ds(T)\sim\log(1/|\Delta_1|)/\gamma$ with
+\[
+\gamma=\operatorname{arccosh}\big(1+2|I_2|/|I_1|\big),
+\]
+the value at $x_3$ of the Green function of $\mathbb C\setminus I_1$ with pole at infinity. For abscissas $-1,0,1$ the measured growth rates of $\log(1/|\Delta_1|)$ per unit of degree are $1.638$, $1.680$, $1.700$, $1.713$ (up to $\deg g=40$), slowly approaching $\gamma=1.763$; two other triples give $2.014$ against $2.063$ and $1.049$ against $1.099$.
+\end{observation}
+
+\subsection{Monotonicity}
+In every staircase of $\ds$ that we have computed, the degree is monotone on each side of its minimum along a strongly realizable arc: $17$ shapes (seven triangles, eight quadrilaterals, the regular pentagon and hexagon) on a $\frac12^\circ$ grid, the regular polygons of Section~\ref{sec:staircases} in finer detail, and eight random sets with up to nine points. We have no proof, even for triangles, although for triangles each degree is decided by a single ratio of weighted moments (as for parallelograms in Theorem~\ref{thm:par4}), which may make it tractable.
+
+For realizability the analogous statement is false.
+
+\begin{example}[A dip]\label{ex:kite}
+Let $T$ be the kite with vertices $(0,1)$, $(-\frac{11}{20},\frac15)$, $(0,-1)$, $(\frac{11}{20},\frac15)$, and let $T_\alpha$ be its rotation with $\tan(\alpha/2)=u$. Then
+\begin{align*}
+d(T_\alpha)&=7 &&\text{for }u=\tfrac{27}{50}\ (\alpha\approx56.74^\circ),\\
+d(T_\alpha)&=9 &&\text{for }u=\tfrac{59}{100}\ (\alpha\approx61.08^\circ),\\
+d(T_\alpha)&=8 &&\text{for }u=\tfrac{61}{100}\ (\alpha\approx62.77^\circ).
+\end{align*}
+These values were verified in exact rational arithmetic. By Lemma~\ref{lem:structure} a realization of degree at most $9$ has $\deg g\le2$, except for degree $9$ with all $m_j=1$ and $\deg g=4$. For each admissible choice of multiplicities with $\deg g\in\{0,2\}$, the moment conditions are three linear equations for the coefficients of $g$; we solved them exactly and checked whether the solution has no real zeros. At $u=\frac{59}{100}$ every choice of degree at most $8$ fails, and the choice with both end points flat ($m=(2,1,1,2)$) succeeds in degree $9$. At $u=\frac{61}{100}$ degree $8$ succeeds with the left end point flat. On the same grid the least degree $d$ of three of the eight quadrilaterals has such a dip, while $\ds$ never does.
+\end{example}
+
+The explanation is that $d$ is the minimum of four staircases, one for each choice of the types of the two end points, each of which behaves like a staircase of $\ds$ but with its own parity of degrees and its own position; their minimum need not be monotone. Figure~\ref{fig:weak} shows $d$ and $\ds$ through a half-turn for a random five-point set.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig-weak.pdf}
+\caption{A random five-point set through a half-turn. Solid: the least degree $d$ of a realization. Dashed: the least degree $\ds$ of a strong realization, defined in the shaded directions, where the set zigzags. Dotted lines: two points vertically aligned; at these angles $d$ is undefined, and between them it stays finite. Degrees above about $24$ were not computed.}
+\label{fig:weak}
+\end{figure}
+
+\subsection{Jump sizes}
+Since the degree of a strong realization has the parity of $k+1$, $\ds$ jumps by an even number; $d$ can jump by any amount.
+
+\begin{observation}\label{obs:jumps}
+On the $17$ shapes above, with every jump of more than the minimum refined by bisection to $2\cdot10^{-5}$ radians:
+\begin{itemize}[leftmargin=1.5em]
+\item triangles: $\ds$ always moves by $2$ and $d$ by $1$;
+\item quadrilaterals without central symmetry and the pentagon: $\ds$ moves by $2$, and $d$ by $1$ or $2$;
+\item centrally symmetric quadrilaterals: $\ds$ moves by $4$ on part of the circle (Theorem~\ref{thm:par4}) and $d$ by $2$;
+\item the hexagon: $\ds$ jumps by $4$ in places ($11\to15$, $13\to17$, $15\to19$, $19\to23$), and so does $d$ ($13\to17$ and $19\to23$).
+\end{itemize}
+\end{observation}
+
+So the end points' freedom to be flat does not always fill the gaps that symmetry opens.

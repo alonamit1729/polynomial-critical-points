@@ -1,0 +1,106 @@
+\section{Staircases}\label{sec:staircases}
+
+Beyond the first step we rely on computation, with exact or high-precision certificates where it matters. The method is described in Appendix~\ref{app:numerics}. Figure~\ref{fig:staircases} shows the staircases of $\ds$ for $k=3,\dots,6$ and Table~\ref{tab:crossovers} the ends of the steps.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+polygon & side & $\ds$ on the step, and the end of the step (value of $|t|$)\\
+\midrule
+triangle & both & $6\;(\tfrac{15-\sqrt{97}}8=0.64389)$, $8\;(0.85606)$, $10\;(0.93271)$, $12\;(0.96474)$, $14\;(0.97985)$, $16\;(0.98769)$\\
+square & $t<0$ & $7\;(\tfrac35)$, $9\;(0.81947)$, $11\;(0.90807)$, $13\;(0.94854)$, $15\;(0.96902)$, $17\;(0.98025)$\\
+square & $t>0$ & $9\;(0.49506)$, $13\;(0.70354)$, $17\;(0.80668)$\\
+pentagon & both & $10\;(0.36756)$, $12\;(0.49940)$, $14\;(0.59702)$, $16\;(0.71537)$\\
+hexagon & $t<0$ & $11\;(0.44072)$, $15\;(0.65056)$, $19\;(0.76365)$\\
+hexagon & $t>0$ & $13\;(0.49588)$, $17\;(0.49798)$, $19\;(0.70460)$\\
+\bottomrule
+\end{tabularx}
+\caption{Ends of the steps. Each step is open at its end, which belongs to the next step. Exact values are from Theorem~\ref{thm:near0}; the others are numerical, accurate to about the digits shown.}
+\label{tab:crossovers}
+\end{table}
+
+\subsection{The square: steps of four}
+For the square with $\varphi\in(0,\frac\pi4)$ put $c=\cos\varphi>s=\sin\varphi>0$. The vertices with positive abscissa are $(c,s)$ and $(s,-c)$, so in the notation of Theorem~\ref{thm:par4} the square is $\{\pm(s,-c),\pm(c,s)\}$ and $r^*=1+\tan\varphi$.
+
+\begin{theorem}\label{thm:square-steps}
+For the square, $\ds(t)\equiv1\pmod4$ for all $0<t<1$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:par4} it suffices to show $r^*<R(1)$ for $0<\varphi<\frac\pi8$. Degree $5$ works only at $t=0$, so $R(1)\ne r^*$ on this interval. As $\varphi\to0$, $\Lambda_1(1)\to0$ while $\Lambda_2(1)$ does not, so $R(1)>r^*$ near $0$, hence throughout.
+\end{proof}
+
+For $t<0$ we have $r^*>R(1)$ and every step counts: the extremal $q$ alternate between the forms $A(x^2)^2$ and $x^2B(x^2)^2$ ($m=1$: $B$ constant, the polynomial of Corollary~\ref{cor:tri-square}; $m=2$: $A$ linear; $m=3$: $B$ linear; and so on). In both directions each crossover is a generalized eigenvalue problem for a pair of Gram matrices, and at every crossover $g$ is, up to sign, a perfect square; this gives a fast and accurate way to compute crossovers, which we used up to degree $805$ in Section~\ref{sec:asymptotics}. The triangle has the same structure: each degree is decided by one ratio of weighted moments over $(x_1,x_2)$ and $(x_2,x_3)$.
+
+\subsection{The hexagon: a jump of four, and a sliver}
+
+\begin{proposition}\label{prop:hex}
+Let $k=6$ and let $\tau_{13}=0.4958832125573908\ldots$ be the smaller root in $(0,1)$ of
+\[
+57967t^6-1076526t^5-12551331t^4+46577124t^3-25382175t^2-11884950t+7245875 .
+\]
+For $\tau_{13}\le t<1$ neither degree $13$ nor degree $15$ strongly realizes the hexagon. So there is no interval, however small, on which $\ds=15$.
+\end{proposition}
+
+\begin{proof}
+In the notation of \eqref{eq:K}, with $\omega$ replaced by $T_6-t$ and the factor $\Sk^3$ absorbed into $\eta$: $W=32y^3-48y^2+18y-1-t$, $K_1=W+4yW'=416y^3-432y^2+90y-1-t$ and $G_0=\Sk^3 g_t=11t\,(16y^2-12y+1)-\frac76(5+t^2)$; level $1$ is degree $13$ and level $2$ is degree $15$. Let $y^*(t)$ be the largest real root of $K_1$ ($y^*\approx0.76$, $x^*=\sqrt{y^*}\approx0.872$). The resultant of $K_1$ and $6G_0$ in $y$ is $-1024$ times the sextic above, whose roots in $(0,1)$ are $\tau_{13}$ and $0.8143\ldots$; at the second one the common root is not $y^*$. So $G_0(y^*(t),t)$ does not vanish on $(\tau_{13},1)$; it vanishes at $\tau_{13}$ and is positive just above, where its $t$-derivative is $11.62$. A common root of $W$ and $K_1=W+4yW'$ with $y>0$ is a double root of $W$, which occurs only for $t=\pm1$; so $W(y^*(t),t)$ keeps its sign, which is negative ($-1.49$ at $\tau_{13}$). Apply Lemma~\ref{lem:block} to the point mass at $y^*(t)$ for $t>\tau_{13}$. At $t=\tau_{13}$ itself $\int G_0\,d\nu=0$, which still excludes strict negativity of $g$ for $\eta$ of degree $0$; and for level $2$ the argument of Lemma~\ref{lem:block} gives $\int g\,d\nu\ge0$, again excluding $g<0$. (Both signs were also checked in $40$-digit arithmetic at $3999$ values of $t$.)
+\end{proof}
+
+That degree $13$ does realize the hexagon for $0<t<\tau_{13}$ is numerical: two independent computations agree with $\tau_{13}$ to eight digits. Degree $17$ then survives only on the sliver $\tau_{13}\le t<0.49798$, followed by a wide degree-$19$ step. Because the sliver is so narrow we certified it (Appendix~\ref{app:numerics}): at $t=0.4965$ and $t=0.4975$ degree $17$ strongly realizes the hexagon, and at $t=0.4990$ it does not, while degree $19$ does. The same single-point structure holds numerically at the end of the first step for $k=4,6,8,10,12$ with $t>0$: degree $2k+3$ is blocked in each case.
+
+\begin{observation}[Long-range patterns]\label{obs:hex}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Hexagon, $t<0$.} The steps end at $|t|=0.440723$, $0.650557$, $0.763646$, $0.830545$, $0.873018$, $0.901509$, $0.921474$, $0.935972$ for degrees $11,15,\dots,39$, and degrees $13,17,\dots,41$ add nothing (the ends agree to eight digits). Writing $g=-A(x^2)^2-x^2B(x^2)^2$ as in Theorem~\ref{thm:par4}, the ends depend only on $\deg A$: they are unchanged if $B$ is omitted altogether (checked for $\deg A\le4$).
+\item \emph{Hexagon, $t>0$.} The pattern has period three in $\deg g/2$. Degrees $13,19,25,31,37$ end at $t=0.495883$, $0.704600$, $0.807394$, $0.864945$, $0.900223$; degrees $15,21,27,33,39$ add nothing; degrees $17,23,29,35,41$ add slivers, ending at $0.497982$, $0.705785$, $0.808240$, $0.865563$, $0.900686$.
+\item \emph{Octagon, $t<0$.} Degree $17$ adds nothing to degree $15$.
+\item \emph{Odd $k$.} For the pentagon the steps end at $t=0.367565$, $0.499402$, $0.597020$, $0.715369$, $0.734950$, $0.818382$, $0.820296$, $0.859087$, $0.874552$, $0.888580$, $0.909314$, $0.911945$, $0.930031$, $0.930576$ for degrees $10,12,\dots,36$. For the heptagon they end at $0.240298$, $0.484408$, $0.501173$, $0.536349$, $0.709173$, $0.711810$, $0.713994$, $0.803372$, $0.812476$, $0.813010$, $0.838050$, $0.868900$, $0.869540$ for degrees $14,16,\dots,38$. Large steps and slivers alternate irregularly, and no gain is exactly zero.
+\end{enumerate}
+\end{observation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig-gains.pdf}
+\caption{The additional rotation (in degrees of angle, logarithmic scale) that becomes strongly realizable each time the degree is raised by $2$. Open circles: no gain at all, to the accuracy of the computation. Dark bars: slivers.}
+\label{fig:gains}
+\end{figure}
+
+So the widths of the steps are not monotone in general: for the pentagon the degree-$14$ step, $0.49940\le t<0.59702$, is narrower than the following degree-$16$ step ($1.34^\circ$ against $1.81^\circ$ of rotation), and Figure~\ref{fig:gains} shows that this is the rule for $k\ge5$, not a small-degree accident.
+
+\subsection*{A heuristic explanation}
+Two things combine. First, the sign constraint: for even $k$ each step adds a single parameter with a prescribed sign (Lemma~\ref{lem:block}), so a step either helps or is blocked completely, which is why exact zeros occur; for odd $k$ each step adds two parameters, one of them free, and some gain always remains. Second, a phase. Near a degenerate position the task is to concentrate the positive polynomial $g$, a sum of squares of polynomials of degree $n=\deg g/2$, within a distance of order $\varphi$ of the abscissa $x_0=\cos\theta_0$ of the coalescing vertices. How well this can be done depends on where $x_0$ sits relative to a grid of mesh about $\pi/n$ in the variable $\theta$ (for instance the zeros of an orthogonal polynomial of degree $n+1$): well if $x_0$ is near a grid point, badly if it is halfway between two. Raising $n$ by one moves the grid at $x_0$ by the fraction $\theta_0/\pi$ of a mesh. If $\theta_0/\pi$ is rational with denominator $r$ the pattern repeats with period $r$ in $n$: $r=2$ for coalescing vertices at the centre (the square with $t>0$, the hexagon with $t<0$), where it is the parity symmetry of Theorem~\ref{thm:par4}, and $r=3$ for the hexagon with $t>0$, whose vertices coalesce at $x_0=\pm\frac12$. For the pentagon and the heptagon the node range is not symmetric and the pattern is quasi-periodic. Apart from Theorem~\ref{thm:square-steps} and Proposition~\ref{prop:hex} nothing in this paragraph is proved.
+
+\subsection{Realizability}
+Figure~\ref{fig:both} compares $d$ and $\ds$ for $k=3,\dots,6$. Just off the Chebyshev position $d=\ds$, except on the expensive side for even $k$, where $d=2k<\ds=2k+1$ (Proposition~\ref{prop:endflat}). Further out the two staircases separate. Flat end points give realizations of the other parity, and they fill the gaps that symmetry opens for $\ds$, but not all of them.
+
+\begin{observation}[Regular polygons, realizability]\label{obs:weakpoly}
+Computed on a grid of $60$ values of $t$ on each side, so the ends of the steps are approximate.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Square, $t>0$.} $\ds$: $9,13,17,21,25$. $d$: $8$ (up to $t\approx0.17$), $9$, $11$ (from $0.495$ to about $0.59$), $13,15,17,\dots,27$. For $t<0$, $d=\ds$.
+\item \emph{Hexagon.} For $t<0$, $\ds$: $11,15,19,23,27$, and $d$: $11$, $15$, $17$, $19$, $21$, $23$, $25$, $27$, $29$. For $t>0$, $\ds$: $13,19,25$, and $d$: $12$, $13$, $17$, $19$, $23$, $25$, $29$, so $d$ also skips from $13$ to $17$.
+\item \emph{Pentagon.} $\ds$ takes the even values $10,12,\dots$, and $d$ the values $10$, $11$, $12$, $13$, $15$, $16$, $17$, $18$, $20$, $22$, \dots, with one end point flat in the odd degrees.
+\end{enumerate}
+\end{observation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig-both.pdf}
+\caption{Least degrees for the rotated regular $k$-gon, against the angle of rotation from the Chebyshev position, computed on a $\frac12^\circ$ grid up to degree about $22$. Black: strong realizability, $\ds$. Orange: realizability, $d$. The two coincide near the Chebyshev position (orange dot) except on one side for even $k$, where $d=2k$ and $\ds=2k+1$.}
+\label{fig:both}
+\end{figure}
+
+\subsection{Stiff segments}
+The family of strong realizations of least degree can be large while particular stretches of the graph are nearly rigid. Figure~\ref{fig:envelopes} shows exact envelopes, computed as pairs of semidefinite programs.
+
+\begin{observation}\label{obs:stiff}
+For the pentagon at $t=0.549$ (degree $14$, a $5$-parameter family), the vertical spread of the family over the interval between consecutive vertices on which the polynomial must drop the full height of the polygon over the shortest horizontal distance is about $0.11$, against $0.7$ to $1.1$ on its neighbours, and it shrinks further as the end of the step approaches. This is an inequality phenomenon: the constraint $g<0$ is nearly binding there, as for extremal polynomials in Markov-type inequalities. Wherever the band runs flat along the height of a neighbouring vertex, the envelope has reached the bound imposed by monotonicity between consecutive critical points.
+\end{observation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig-envelopes.pdf}
+\caption{Families of strong realizations of least degree. The shaded band is the exact range of the whole family at each $x$ between the outermost vertices, the dark curve its analytic centre. Left: the triangle in degree $6$, a segment of solutions. Right: the pentagon in degree $14$, where the band nearly vanishes on the steep side.}
+\label{fig:envelopes}
+\end{figure}

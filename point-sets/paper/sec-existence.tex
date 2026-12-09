@@ -1,0 +1,104 @@
+\section{Realizability and strong realizability}\label{sec:existence}
+
+\begin{theorem}\label{thm:exist}
+Let $T$ be a finite set of points in the plane.
+\begin{enumerate}[label=(\alph*)]
+\item $T$ is realizable if and only if its abscissas are distinct and $\Delta_i\ne0$ for all $i$.
+\item $T$ is strongly realizable if and only if its abscissas are distinct and it zigzags: $\Delta_{i-1}\Delta_i<0$ for $1<i<k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Necessity was explained in the introduction. For sufficiency choose multiplicities $m_j\in\{1,2\}$ with the parities required by Lemma~\ref{lem:structure}, with $m_1=m_k=1$, and all $m_j=1$ in case (b). By Remark~\ref{rem:sign} there is $\varepsilon=\pm1$ such that $\varepsilon\,\omega_m$ has the sign of $\Delta_i$ on each $I_i$, so it suffices to find a polynomial $g>0$ on $\R$ with $L_i(g)=|\Delta_i|$ for all $i$, as in \eqref{eq:moments}; then $P=y_1+\varepsilon\int_{x_1}^x\omega_mg$ is a realization.
+
+Let $C\subset\R^{k-1}$ be the set of vectors $(L_i(g))_i$ with $g$ a polynomial that is positive on $\R$. It is a convex cone contained in the open positive orthant $O$. It is dense in $O$: given $v\in O$, choose a continuous $f>0$ on $[x_1,x_k]$ with $L_i(f)=v_i$ (a sum of bumps supported in the interiors of the $I_i$, plus a small constant, rescaled on each interval), approximate $\sqrt f$ uniformly on $[x_1,x_k]$ by a polynomial $r$, and take $g=r^2+\eta$ with $\eta>0$ small. A convex set whose closure contains an open set $O$ contains $O$, because $O\subset\operatorname{int}\overline C=\operatorname{int}C$. So $(|\Delta_i|)_i\in C$.
+\end{proof}
+
+Part (b) is the theorem of Wolibner, Kammerer and Young; the argument above is a convex version of theirs and makes $g$ strictly positive, so the realization has no critical points outside $T$. Every finite set with distinct abscissas and no level neighbours is realizable, so in particular:
+
+\begin{corollary}\label{cor:rotations}
+For every finite set $T$ of distinct points, $T_\alpha$ is realizable for all but finitely many $\alpha\in\R/\pi\Z$: the exceptions are the angles at which two points are vertically aligned, or two horizontal neighbours are level. The set of $\alpha$ at which $T_\alpha$ is strongly realizable is a finite union of open arcs, each of which ends at an angle of one of these two kinds.
+\end{corollary}
+
+\begin{proof}
+Being a zigzag is an open condition among sets with distinct abscissas, and it can only be lost at an equality $x_i=x_{i+1}$ or $\Delta_i=0$. Each such equality, for a given pair of points, holds at one angle modulo $\pi$.
+\end{proof}
+
+Which end comes first is elementary. If $\psi_i\in(-\frac\pi2,\frac\pi2)$ is the direction of the segment from the $i$th to the $(i+1)$st point, the arc containing $\alpha=0$ extends counterclockwise to $\min_i\beta_i$, where $\beta_i=\frac\pi2-\psi_i$ (a collision) if $\psi_i>0$ and $\beta_i=-\psi_i$ (an alignment) if $\psi_i<0$. Tall sets meet collisions first, flat ones alignments.
+
+\subsection{Crossing a collision}
+When two points collide vertically, their order is exchanged. Under realizability nothing is lost except at the collision itself: the multiplicities change parity as the set passes through, turning points becoming flat points and back. Strong realizability is much more fragile.
+
+\begin{proposition}\label{prop:cross}
+Suppose that at some angle exactly one pair of points of $T$ is vertically aligned, in positions $i,i+1$ of the $x$-order, and that $i\ge3$ or $i\le k-3$. Then $T_\alpha$ is not a zigzag on at least one side of that angle. For $k\ge5$ the condition on $i$ always holds.
+\end{proposition}
+
+\begin{proof}
+Let $i\ge3$ and suppose $T_\alpha$ zigzags just before the collision, with the point in position $i$ above the one in position $i+1$, so the signs of $\Delta_{i-2},\Delta_{i-1},\Delta_i$ are $-,+,-$. Just after the collision the two points have exchanged positions and nothing else has changed. The differences in positions $i-2,i-1,i$ now have signs $-,s,+$, where $s$ is the sign of some difference of heights; no choice of $s$ alternates. The case $i\le k-3$ is the mirror image.
+\end{proof}
+
+So a strongly realizable arc can continue through a collision only if the colliding pairs tile the $x$-order, positions $(1,2),(3,4),\dots$ or $(2,3),(4,5),\dots$, all at the same angle. This is what happens for regular polygons (Lemma~\ref{lem:alternation}), and it turns out to characterize them.
+
+\subsection{Sets that zigzag in almost every direction}
+
+\begin{proposition}[Triangles]\label{prop:tri-zigzag}
+Three points zigzag in all but finitely many directions if and only if the triangle has no obtuse angle.
+\end{proposition}
+
+\begin{proof}
+Let $b$ be the middle point in the $x$-order. The set fails to zigzag exactly when $b$ is also the middle point in height, that is, when the vertical and the horizontal line through $b$ both separate the other two points $a$ and $c$, that is, when $a$ and $c$ lie in opposite open quadrants at $b$. Some frame has this property if and only if the angle at $b$ exceeds $\pi/2$.
+\end{proof}
+
+For larger sets the answer is a rigid family. By a \emph{chord direction} of $T$ we mean the direction, modulo $\pi$, of a line through two of its points.
+
+\begin{theorem}\label{thm:allzigzag}
+A set $T$ of $n\ge3$ points zigzags in all but finitely many directions if and only if $T$ is an affine image of a regular $n$-gon and every gap between cyclically consecutive chord directions of $T$, measured modulo $\pi$, is at most $\frac\pi2$. In that case $T$ zigzags in every direction in which its abscissas are distinct.
+\end{theorem}
+
+We thank OpenAI's Dot for this argument.
+
+\begin{proof}
+Throughout, \emph{directions} are taken modulo $\pi$, and ``$T$ zigzags'' refers to the frame in which a given direction is vertical. Assume first that $T$ zigzags in all but finitely many directions.
+
+\emph{Step 1: no three points are collinear.} If $A,B,C\in T$ lie on a line with $B$ between $A$ and $C$, then in every frame in which that line is steep, but not vertical, the three points are consecutive in the $x$-order and $B$ is between the others in height. These frames form an interval.
+
+\emph{Step 2: every chord direction tiles.} Fix a chord direction and the frame $\alpha_0$ in which it is vertical. By Step 1 the points lie in columns of one or two points. Rotate slightly, to $\alpha_0+\varepsilon$. In each column of two points the upper point moves to the left of the lower one if $\varepsilon>0$ and to the right if $\varepsilon<0$, so all differences $\Delta_i$ across a column have the same sign, negative for small $\varepsilon>0$ and positive for small $\varepsilon<0$. Since $T$ zigzags on both sides of $\alpha_0$, these differences sit at positions $i$ of one parity. Now let $R,S$ be two single-point columns that are adjacent in the $x$-order, and suppose that the difference between them has the same parity of position as the differences across columns (this is the case if they lie between two columns of two points, since the number of points strictly between such columns is then even, or if they come before the first or after the last column of two). Then it is negative for small $\varepsilon>0$ and positive for small $\varepsilon<0$, so by continuity $RS$ is horizontal at $\alpha_0$; but then rotating by $\varepsilon>0$ raises the right one of $R,S$, and the difference is positive, a contradiction. Between two columns of two points the number of single points is even, and by what we just showed it is zero; before the first column of two and after the last there is at most one. So at every chord direction the columns are pairs, except possibly a single point at either end.
+
+\emph{Step 3: $T$ is in convex position, with at least $n$ chord directions.} Let $d$ be the number of chord directions. Every pair of points spans exactly one of them, and in it the pair forms a column. If $n$ is odd, each direction has exactly one single point and $(n-1)/2$ pairs, so $d\,\frac{n-1}2=\binom n2$ and $d=n$. If $n=2m$, a direction has either $m$ pairs or $m-1$ pairs and two single points. A direction with $m$ pairs has a pair at each end, which consists of two vertices of the convex hull on a common supporting line, that is, a hull edge, and the two hull edges are parallel; so there are at most $h/2\le m$ such directions, where $h$ is the number of hull edges. Hence $(m-1)\,d+m\ge\binom{2m}2$, and $d\ge2m=n$. A point lies on only $n-1$ chords, so in some chord direction it belongs to no pair: it is a single point at an end, the unique extreme point of $T$ in some direction. So every point of $T$ is a vertex of its convex hull.
+
+\emph{Step 4: chords with the same index sum are parallel.} Number the vertices $v_0,\dots,v_{n-1}$ in cyclic order around the hull, indices modulo $n$. In a frame in which a chord direction is vertical, an interior column meets the boundary of the hull in two points, one on each of the two boundary chains between the leftmost and the rightmost column, so the $j$th interior column consists of the $j$th vertex of each chain. Going around the boundary, the two chains run in opposite directions from the leftmost column, so all pairs in this direction have the same index sum $s$ modulo $n$. A count shows that they are \emph{all} the chords with index sum $s$: for odd $n$ there are $\frac{n-1}2$ of each, and for $n=2m$ there are $m-1$ chords with even sum and $m$ with odd sum, matching the directions with and without single points. So the chord direction determines the index sum and conversely, and chords $v_iv_j$, $v_kv_l$ are parallel if and only if $i+j\equiv k+l\pmod n$.
+
+\emph{Step 5: $T$ is affinely regular.} For $n=3$ there is nothing to prove, and for $n=4$ Step 4 says that opposite sides are parallel. Let $n\ge5$ and $e_i=v_{i+1}-v_i$. The chords $v_iv_{i+3}$ and $v_{i+1}v_{i+2}$ have the same index sum, so $e_i+e_{i+1}+e_{i+2}$ is parallel to $e_{i+1}$, that is, $e_i+e_{i+2}=\lambda_ie_{i+1}$ for some real $\lambda_i$. The chords $v_{i-1}v_{i+3}$ and $v_iv_{i+2}$ also have the same index sum, so
+\[
+e_{i-1}+e_i+e_{i+1}+e_{i+2}=\lambda_{i-1}e_i+\lambda_ie_{i+1}
+\]
+is parallel to $e_i+e_{i+1}$; since consecutive edges are linearly independent, $\lambda_{i-1}=\lambda_i$. So $e_i+e_{i+2}=\lambda e_{i+1}$ with one constant $\lambda$, and the linear map $M$ with $Me_0=e_1$ and $Me_1=e_2$ satisfies $Me_i=e_{i+1}$ for all $i$. Hence $M^n=I$ and $\det M=1$. $M$ is not $\pm I$, because $e_1\ne\pm e_0$; so its eigenvalues are $e^{\pm2\pi ij/n}$ and it preserves the inner product $\langle x,y\rangle'=\sum_{r=0}^{n-1}\langle M^rx,M^ry\rangle$, in which it is a rotation by $2\pi j/n$. In this inner product the polygon has equal sides and equal exterior angles, and since it is convex and closes up after one turn, $j=\pm1$. A linear map carrying $\langle\,,\rangle'$ to the standard inner product carries $T$ to a regular $n$-gon.
+
+\emph{Step 6: the condition on the gaps, and the converse.} Now let $T$ be any affine image of a regular $n$-gon. The chord directions of the regular polygon are $n$ equally spaced directions, those of chords with index sum $s$ forming one direction for each $s$, in cyclic order of $s$; an affine map preserves parallelism and the cyclic order of directions, so the same holds for $T$, and the tiling of Step 2 holds at every chord direction of $T$. Consider an open sector of directions between two cyclically consecutive chord directions $\delta<\delta'$, of width $w=\delta'-\delta$. Inside it no two points are vertically aligned, so the $x$-order is constant, and the pairs of neighbours in it are of two kinds: the pairs that form columns at $\delta$, which split into neighbours just after $\delta$, and the pairs that form columns at $\delta'$, which are neighbours just before $\delta'$. These are $n-1$ distinct pairs (for $n=2m$ consecutive directions have $m$ and $m-1$ pairs), so they are all the neighbours, and the two kinds alternate along the $x$-order. Just after $\delta$, the differences across the pairs of the first kind are negative, while a chord of the second kind makes an angle $w$ with the vertical, so its difference is positive if $w<\frac\pi2$ and negative if $w>\frac\pi2$. Inside the sector a difference vanishes only when its chord is horizontal, which happens for chords of the first kind at $\delta+\frac\pi2$ and for chords of the second kind at $\delta'-\frac\pi2$; both lie outside the open sector if and only if $w\le\frac\pi2$. So if $w\le\frac\pi2$ the differences alternate in sign throughout the sector, and if $w>\frac\pi2$ the set fails to zigzag on the part of the sector near $\delta$. This proves the converse, the necessity of the condition on the gaps, and the last statement.
+\end{proof}
+
+For three points the chord directions are the directions of the sides, and the gaps between them are the angles of the triangle, so the theorem contains Proposition~\ref{prop:tri-zigzag}. For a parallelogram the four gaps are the angles, at the vertices of the parallelogram, of the triangles formed by the centre and a side; this gives the following form.
+
+\begin{corollary}[Quadrilaterals]\label{prop:quad-zigzag}
+Four points zigzag in all but finitely many directions if and only if they are the vertices $\pm u,\pm v$ of a parallelogram (centred at the origin) with $|u\cdot v|\le\min\big(|u|^2,|v|^2\big)$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:allzigzag} the points form a parallelogram. Fix a frame in which the abscissas are distinct, and choose the signs of $u$ and $v$ and their names so that $0<u_x<v_x$. The $x$-order is $-v,-u,u,v$, with heights $-v_y,-u_y,u_y,v_y$, and by central symmetry the set zigzags unless $u$ is the middle one in height among $-u,u,v$, that is, unless $v_y/u_y>1$. With $w=v-u$, the conditions $v_x/u_x>1$ and $v_y/u_y>1$ say that $u$ and $w$ lie in the same open quadrant of the frame, and some frame has this property if and only if $u\cdot(v-u)>0$. Running over the choices of signs and names, the set fails to zigzag on an interval of directions if and only if $|u\cdot v|>\min(|u|^2,|v|^2)$.
+\end{proof}
+
+So rectangles and rhombi zigzag in almost every direction, while a generic quadrilateral, or a generic set with five or more points, does not. The theorem has an arithmetic consequence.
+
+\begin{corollary}\label{cor:rational}
+If a set of $n\ge3$ points with rational coordinates zigzags in all but finitely many directions, then $n\in\{3,4,6\}$. All three occur, for instance the vertices of $(0,0),(1,0),(0,1)$, of the unit square, and of $(1,0),(1,1),(0,1),(-1,0),(-1,-1),(0,-1)$.
+\end{corollary}
+
+\begin{proof}
+In Step 5 the edges $e_i$ are rational vectors, so $\lambda$, the trace of $M$, is rational; it is also $2\cos(2\pi/n)$, an algebraic integer. So $2\cos(2\pi/n)\in\{-1,0,1\}$. The three examples are affine images of regular polygons whose largest gaps are $\frac\pi2$, $\frac\pi4$ and $\frac\pi4$.
+\end{proof}
+
+How much may a regular polygon be distorted? Squashing the regular pentagon vertically, in the orientation with a vertex at angle $0.1$, keeps it zigzagging in almost every direction down to a factor of about $0.24$; for the hexagon the threshold is about $0.21$.
+
+\begin{observation}\label{obs:allzigzag}
+For random sets the fraction of directions in which they zigzag is about $0.35$, $0.26$, $0.14$, $0.08$ for $k=4,5,6,8$, and no strongly realizable arc crossed a collision for $k\ge5$ ($0$ of $60$ sets for each $k$).
+\end{observation}

@@ -1,0 +1,81 @@
+\section{Framework}\label{sec:framework}
+
+\subsection{The shape of a realization}
+
+\begin{lemma}\label{lem:structure}
+Let $T$ have distinct abscissas. A polynomial $P$ realizes $T$ if and only if $P(x_j)=y_j$ for all $j$ and
+\begin{equation}\label{eq:structure}
+P'=\omega_m\,g,\qquad \omega_m(x)=\prod_{j=1}^k(x-x_j)^{m_j},
+\end{equation}
+with integers $m_j\ge1$ and a polynomial $g$ without real zeros. The point $(x_j,y_j)$ is a turning point if $m_j$ is odd and a flat inflection point if $m_j$ is even; $\deg g$ is even and
+\[
+\deg P=1+\sum_jm_j+\deg g .
+\]
+For $1<j<k$ the parity of $m_j$ is forced: $m_j$ is odd if $\Delta_{j-1}\Delta_j<0$ and even if $\Delta_{j-1}\Delta_j>0$. The parities of $m_1$ and $m_k$ are free.
+\end{lemma}
+
+\begin{proof}
+$\Crit(P)=T$ says that the real zeros of $P'$ are exactly the $x_j$, which is \eqref{eq:structure} with $g$ free of real zeros, and that $P(x_j)=y_j$. A real polynomial without real zeros has even degree. $P'$ changes sign at $x_j$ exactly when $m_j$ is odd. Between consecutive critical points $P$ is strictly monotone, so at an interior point $P'$ changes sign exactly when $\Delta_{j-1}$ and $\Delta_j$ have opposite signs.
+\end{proof}
+
+So a strong realization is one with all $m_j$ odd, and then $\deg P\equiv k+1\pmod 2$. The least possible degree of a strong realization with all $m_j=1$ is $k+1+\deg g$.
+
+\begin{lemma}[Invariance]\label{lem:invariance}
+Let $\Phi(x,y)=(ax+b,cy+e)$ with $ac\ne0$. Then $P$ realizes $T$ if and only if $\tilde P(x)=c\,P\big((x-b)/a\big)+e$ realizes $\Phi(T)$, with the same degree and with turning points corresponding to turning points. Hence $d(\Phi(T))=d(T)$ and $\ds(\Phi(T))=\ds(T)$, and $\Phi(T)$ is tight if and only if $T$ is.
+\end{lemma}
+
+\begin{proof}
+$\tilde P'(x)=\frac ca P'\big((x-b)/a\big)$ vanishes exactly at the images of the zeros of $P'$, and changes sign exactly where $P'$ does.
+\end{proof}
+
+Shears are not free: $(x,y)\mapsto(x,y+ex)$ adds $e$ to $P'$ and destroys every critical point. So for a figure given up to similarity, which the maps of Lemma~\ref{lem:invariance} reduce to a figure up to these maps and rotations, the one remaining parameter is the direction of the $x$-axis. This is why we rotate.
+
+\subsection{The candidate of degree \texorpdfstring{$2k-1$}{2k-1}}
+Every realization satisfies the $2k$ conditions $P(x_j)=y_j$, $P'(x_j)=0$. By Hermite interpolation there is exactly one polynomial $H_T$ of degree at most $2k-1$ that satisfies them. We call it the \emph{candidate}. Since $H_T'$ vanishes at every node, $H_T'=\omega\,g_T$ with $\deg g_T\le k-2$.
+
+\begin{lemma}\label{lem:candidate}
+Let $A(T)$ be the coefficient of $x^{2k-1}$ in $H_T$. Then
+\begin{equation}\label{eq:A}
+A(T)=-\sum_{j=1}^k\frac{y_j\,\omega''(x_j)}{\omega'(x_j)^3},
+\end{equation}
+and the coefficient of $x^{k-2}$ in $g_T$ is $(2k-1)A(T)$.
+\end{lemma}
+
+\begin{proof}
+With $\ell_j=\omega/\big((x-x_j)\,\omega'(x_j)\big)$ the Lagrange basis, the Hermite basis polynomial with value $1$ and slope $0$ at $x_j$ and value and slope $0$ at the other nodes is $\big(1-2\ell_j'(x_j)(x-x_j)\big)\ell_j^2$, and $2\ell_j'(x_j)=\omega''(x_j)/\omega'(x_j)$. Its top coefficient is $-\omega''(x_j)/\omega'(x_j)^3$, and $H_T$ is the sum of these basis polynomials weighted by $y_j$. The second statement follows by comparing top coefficients in $H_T'=\omega g_T$.
+\end{proof}
+
+\begin{proposition}[The affine family]\label{prop:family}
+The polynomials $P$ with $P(x_j)=y_j$ and $P'(x_j)=0$ for all $j$ are exactly $P=H_T+\omega^2h$, $h\in\R[x]$, and then
+\begin{equation}\label{eq:gh}
+P'=\omega\,\big(g_T+2\omega'h+\omega h'\big).
+\end{equation}
+In particular:
+\begin{enumerate}[label=(\alph*)]
+\item A realization of degree at most $2k-1$ equals $H_T$. So if $A(T)\ne0$, then $d(T)\ge\ds(T)\ge2k-1$.
+\item The strong realizations of degree at most $D$ with all $m_j=1$ form a bounded convex subset of the affine space $H_T+\omega^2\R[x]_{\le D-2k}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $Q=P-H_T$ vanishes at the nodes, then $Q=\omega m$, and $Q'=\omega'm+\omega m'$ vanishes at the nodes; since $\omega'(x_j)\ne0$, $\omega$ divides $m$. (a) is immediate. In (b) the set is convex because for a fixed sign $\varepsilon$ the condition $\varepsilon\,(g_T+2\omega'h+\omega h')>0$ on $\R$ is convex in $h$, and the sign $\varepsilon$ is the same for all strong realizations, since it is the sign of $P'$ to the right of $x_k$, which is determined by $T$ (Remark~\ref{rem:sign}). If it were unbounded it would contain a ray $H_T+\omega^2(h_0+\lambda h_1)$, $\lambda\ge0$, with $h_1\ne0$; dividing by $\lambda$ and letting $\lambda\to\infty$, $F=\omega^2h_1$ would satisfy $\varepsilon\,F'/\omega\ge0$ on $\R$. Then $F$ is monotone on each $I_i$ and vanishes at both ends, so $F=0$ on $[x_1,x_k]$, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:sign}
+For a strong realization, $\sign P'$ on $I_i$ is $\sign\Delta_i$, while $\sign\omega$ on $I_i$ is $(-1)^{k-i}$. So $\varepsilon=\sign g=(-1)^{k-i}\sign\Delta_i$, the same for all $i$ exactly when $T$ zigzags. For a realization with multiplicities $m$, the same holds with $\omega_m$ in place of $\omega$.
+\end{remark}
+
+\subsection{Moments}
+Writing $P'=\varepsilon\,\omega_m\,g$ with $\varepsilon\,\omega_m$ of the sign of $\Delta_i$ on $I_i$ and $g>0$, the conditions $P(x_{i+1})-P(x_i)=\Delta_i$ become
+\begin{equation}\label{eq:moments}
+L_i(g):=\int_{I_i}|\omega_m(x)|\,g(x)\,dx=|\Delta_i|\qquad(1\le i<k).
+\end{equation}
+So, for given multiplicities, a realization of degree $1+\sum m_j+D$ is a polynomial $g>0$ of degree at most $D$ with $k-1$ prescribed weighted moments; deciding whether one exists is a semidefinite feasibility problem (Appendix~\ref{app:numerics}).
+
+\begin{lemma}\label{lem:surjective}
+For fixed multiplicities $m$, the linear map $g\mapsto(L_i(g))_{i<k}$ is injective on polynomials of degree at most $k-2$, and hence bijective onto $\R^{k-1}$; on polynomials of degree at most $D\ge k-2$ it is surjective.
+\end{lemma}
+
+\begin{proof}
+If $L_i(g)=0$ for all $i$, then $Q=\int\omega_mg$ takes the same value $c$ at all nodes and $Q-c$ has a zero of order $m_j+1$ at $x_j$. These are $\sum m_j+k$ zeros, counted with multiplicity, while $\deg Q\le\sum m_j+1+(k-2)$. So $Q=c$ and $g=0$.
+\end{proof}

@@ -1,0 +1,85 @@
+\section{Asymptotics of the steps}\label{sec:asymptotics}
+
+Call a pair of vertices that become vertically aligned as $t\to\pm1$ a \emph{tie}, and let $\varphi'$ be the angular distance to the degenerate position. The tying vertices are at angles $\theta_0+\varphi'$ and $-\theta_0+\varphi'$ for some $0<\theta_0<\pi$, so their horizontal distance is $2\sin\theta_0\sin\varphi'$ and their vertical distance $2\sin\theta_0\cos\varphi'$.
+
+\begin{proposition}[Interior ties]\label{prop:interior}
+Let $[x_1,x_k]$ be the range of the abscissas. If a tie has its two abscissas in an interval $J\subset(x_1,x_k)$, then
+\[
+d(t)\ \ge\ \cot\varphi'\cdot\min_{x\in J}\sqrt{(x-x_1)(x_k-x)} .
+\]
+A tie strictly inside the range of the abscissas exists at both degenerate positions for every $k\ge5$, and for $k=4$ as $t\to+1$. The exceptions, with ties only at the ends of the range, are the triangle (both sides) and the square as $t\to-1$.
+\end{proposition}
+
+\begin{proof}
+The bound is Theorem~\ref{thm:collisions} with $\operatorname{osc}\le1$. For the list: as $t\to1$ the ties are at $\cos(2\pi j/k)$, $1\le j\le\lfloor(k-1)/2\rfloor$, and the leftmost abscissa is $-1$ (a single vertex) for even $k$ and the tie $j=\frac{k-1}2$ for odd $k$. As $t\to-1$ and $k$ is even the ties are at $\cos((2j+1)\pi/k)$, $0\le j<\frac k2$, and all vertices are tied. Odd $k$ with $t\to-1$ is the mirror image of $t\to1$.
+\end{proof}
+
+So, except in the two listed cases, the steps near a degenerate position shrink like $1/d$, not like $1/d^2$ as the Markov bound alone would allow. The two regimes are visible in Figure~\ref{fig:staircases}: compare the two sides of the square.
+
+\subsection{The square with \texorpdfstring{$t>0$}{t>0}}
+Here the tie is at the centre and $\varphi'=\varphi$.
+
+\begin{theorem}\label{thm:pi}
+Let $k=4$, $a\ge1$, and let $\zeta_a$ be the least positive zero of $P'_{2a+3}$, the derivative of the Legendre polynomial. For $0<\varphi<\frac\pi8$:
+\begin{enumerate}[label=(\alph*)]
+\item if $\tan\varphi\ge\zeta_a$, then degree $4a+5$ strongly realizes the square;
+\item if degree $4a+5$ strongly realizes the square, then $\tan^2\varphi\,(1+\tan\varphi)\ge\zeta_a^2$.
+\end{enumerate}
+Since $\zeta_a=\frac{\pi}{4a+7}\big(1+O(a^{-2})\big)$, the ends $\varphi_d$ of the steps satisfy $\varphi_d\,d\to\pi$, and $\ds(t)\,\varphi\to\pi$ as $t\to1$.
+\end{theorem}
+
+\begin{proof}
+By Theorems~\ref{thm:par4} and \ref{thm:square-steps}, degree $4a+5$ works if and only if $R(q)=r^*=1+\frac sc$ for some even $q>0$ of degree at most $4a$. With $y=x^2$ and $d\mu=(c^2-y)\,y^{-1/2}dy$ on $[0,c^2]$, and $A$ a polynomial,
+\[
+\Lambda_1(A(x^2)^2)=4\int_0^{s^2}(s^2-y)A^2\,d\mu,\qquad\Lambda_2(A(x^2)^2)=4\int_{s^2}^{c^2}(y-s^2)A^2\,d\mu .
+\]
+The minimum of $\int yA^2d\mu/\int A^2d\mu$ over $\deg A\le a$ is the least zero of the orthogonal polynomial of degree $a+1$ for $\mu$. The substitution $y=x^2$ turns $\mu$ into the weight $c^2-x^2$ on $[-c,c]$, whose even orthogonal polynomials are the Gegenbauer polynomials $C^{(3/2)}_{2a+2}(x/c)=P'_{2a+3}(x/c)$; so this least zero is $c^2\zeta_a^2$.
+
+(a) If $\tan\varphi\ge\zeta_a$, the minimizer $A$ has $\int yA^2d\mu\le s^2\int A^2d\mu$, that is, $\Lambda_2\le\Lambda_1$, so $R(A(x^2)^2)\le1<r^*$. Since $R(1)>r^*$ (Theorem~\ref{thm:square-steps}), some $q=(1-\lambda)A(x^2)^2+\lambda$ with $0<\lambda<1$, which is positive, has $R(q)=r^*$.
+
+(b) As in the proof of Theorem~\ref{thm:par4}, a positive $q$ with $R(q)=r^*$ yields a sum $q'$ of squares $C_i(x^2)^2$, $\deg C_i\le a$, with $R(q')\le r^*$, so $(1+\varepsilon)\Lambda_1(C^2)\ge\Lambda_2(C^2)$ for one of them, where $\varepsilon=s/c$. Pointwise on $[0,c^2]$, $(1+\varepsilon)(s^2-y)\le(1+\varepsilon)s^2-y$ for $y\le s^2$, and $-(y-s^2)\le(1+\varepsilon)s^2-y$ for $y\ge s^2$. Hence $0\le(1+\varepsilon)\Lambda_1(C^2)-\Lambda_2(C^2)\le4\int\big((1+\varepsilon)s^2-y\big)C^2d\mu$, which forces $(1+\varepsilon)s^2\ge c^2\zeta_a^2$.
+
+The asymptotics of $\zeta_a$ are the standard ones for zeros of Gegenbauer polynomials near the centre of the interval.
+\end{proof}
+
+The bounds were checked against the computed crossovers for $1\le a\le200$; for $a=1$ they read $0.2516\le\tan\varphi_9=0.2695\le0.2852$.
+
+\begin{observation}[Second term]
+The computed crossovers for degrees $9$ to $805$ give $\pi/\varphi_d-d\to2.77594$; the values are $2.9351$, $2.8264$, $2.7955$, $2.7799$, $2.7785$ at $d=9,37,101,517,805$. A heuristic calculation, treating the term $\frac sc\Lambda_1$ as a perturbation of the extremal function $\cos(\pi v/2)/(1-v^2)$ of the limiting problem, predicts
+\[
+\varphi_d=\frac{\pi}{d+2+\Cin(2\pi)/\pi+o(1)},\qquad \Cin(2\pi)=\int_0^{2\pi}\frac{1-\cos u}{u}\,du,\qquad 2+\frac{\Cin(2\pi)}{\pi}=2.775929 .
+\]
+\end{observation}
+
+\subsection{Ties at the ends}
+
+\begin{observation}\label{obs:edge}
+With crossovers computed to degree $516$ for the triangle and $517$ for the square with $t<0$, by the eigenvalue formulation,
+\[
+\text{triangle: }\ \varphi_d\,(d+1)^2\to15.3185,\qquad\text{square, }t<0:\ \ \varphi'_d\,(d+2)^2\to17.6883 .
+\]
+The values of $\varphi_d\,d^2$ are $10.4547$, $13.4047$, $15.0114$, $15.2591$ at $d=6,16,100,516$ for the triangle, and $11.3594$, $14.3815$, $17.0173$, $17.5526$ at $d=7,17,101,517$ for the square. The ratio of the two limits is $1.15470$, and $2/\sqrt3=1.15470$.
+\end{observation}
+
+The ratio is explained by a common local problem. In both cases the polynomial must change by twice as much across the tie as on the adjacent interval, and after rescaling a neighbourhood of the end of the range of abscissas by $n^2$ both problems tend to the following one. For $r>0$ let $\delta_n(r)$ be the least $\delta$ for which some polynomial $p$ of degree at most $n$ satisfies
+\[
+\int_0^\delta u\,(\delta-u)\,p^2\,du\ \ge\ r\int_\delta^1u\,(u-\delta)\,p^2\,du ,
+\]
+and $c^*(r)=\lim_n4n^2\delta_n(r)$. The regular polygons have $r=2$, and the scalings of the two polygons give $\varphi'_d\,d^2\to c^*(2)$ for the square and $\varphi_d\,d^2\to\frac{\sqrt3}{2}c^*(2)$ for the triangle; numerically $c^*(2)=17.688$ (directly from the local problem: $17.685$ by extrapolation from $n\le320$). The necessary condition $\int_0^1u(u-\delta)p^2\,du\le0$ gives the lower bound $c^*(r)\ge j_{1,1}^2=14.68$, with $j_{1,1}$ the first zero of the Bessel function $J_1$.
+
+\begin{observation}[Universality]\label{obs:universal}
+The same local problem governs collisions at the end of the range for sets unrelated to polygons. If the pair $x_1,x_2$ collides and $r=|\Delta_1|/|\Delta_2|$, then $\ds(T)^2\,\delta_1/(x_k-x_1)\to c^*(r)$. Numerically $c^*(\frac12)=12.06$, $c^*(1)=14.67$, $c^*(2)=17.69$, $c^*(4)=21.07$, and three-point sets agree with these to three or four digits (for instance $10.706$ against $10.711$ at $r=\frac13$). The value $c^*(1)$ is consistent with $j_{1,1}^2=14.682$.
+\end{observation}
+
+\subsection{Interior ties}
+The same reasoning inside the range leads to a problem about band-limited functions on the line, with one parameter $\kappa\ge1$: the height available to the solution on each side of the tie, in units of half the drop across the tie. If $C(\kappa)$ denotes the critical value of half the gap times the degree, then $C(1)=\pi$, attained by $\cos(\pi v/2)/(1-v^2)$, and numerically $C(1.25)=2.9712$, $C(1.5)=2.8361$, $C(2)=2.6307$.
+
+\begin{conjecture}\label{conj:interior}
+At an interior tie at $x_0=\cos\theta_0$ that is the binding one, and for which the same $\kappa$ applies on both sides,
+\[
+\ds(t)\,\varphi'\ \longrightarrow\ C(\kappa)\,\frac{\sqrt{(x_0-x_1)(x_k-x_0)}}{\sin\theta_0}\qquad(t\to\pm1),
+\]
+where $[x_1,x_k]$ is the limiting range of the abscissas.
+\end{conjecture}
+
+For the square with $t>0$ this is Theorem~\ref{thm:pi} ($\kappa=1$, $x_0=0$, range $[-1,1]$). For the hexagon with $t>0$ ($\kappa=1$, range $[-1,1]$) the main steps give slopes of $1/\varphi_d$ against $d$ of $0.3169$, $0.3171$, $0.3174$, $0.3177$, to be compared with $1/\pi=0.3183$. For the hexagon with $t<0$ ($\kappa=\frac32$, $x_0=0$, range $[-\frac{\sqrt3}2,\frac{\sqrt3}2]$) the predicted slope is $0.4072$, and the computed slopes lie between $0.403$ and $0.410$ for all degrees from $23$ to $63$; they oscillate, presumably because of the ties at the ends, which are present on that side too. For a parallelogram with $\kappa=\frac32$ the computed slope is $0.35261$, against $1/C(\frac32)=0.3526$; so the interior law, too, appears to be local and not special to polygons.

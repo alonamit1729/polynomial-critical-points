@@ -1,0 +1,8 @@
+tri-iso
+tri-obi
+tri-rts
+quad-sq
+quad-rho
+quad-kite
+quad-cr
+reg-5

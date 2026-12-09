@@ -1,0 +1,420 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\sign}{sign}
+\newcommand{\dmin}{d_k}
+
+\title{Polynomials whose extrema form a regular polygon}
+\author{Alon Amit}
+\author{Claude Opus 5.5}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+A real polynomial of degree $n$ has at most $n-1$ local extrema. We show that if they are exactly the vertices of a regular $(n-1)$-gon, then the derivative is a rescaled Chebyshev polynomial; in particular the polygon has to sit in one specific orientation, and the polynomial, together with its leading coefficient, is determined up to translation and reflection. We then let the degree float. Every regular polygon whose vertices have distinct $x$-coordinates is the exact set of local extrema of some polynomial, but the least possible degree depends on how the polygon is rotated: as a function of the rotation it is a step function that is rigid at the Chebyshev position and grows without bound as two vertices line up vertically. We describe the set of all solutions, compute several crossover points exactly, among them $t=-3/5$ for the square and $t=(15-\sqrt{97})/8$ for the triangle, explain the asymmetry between the two directions of rotation for polygons with an even number of sides, and report numerical experiments, based on semidefinite programming, that map the staircase of least degrees for the triangle, square, pentagon and hexagon and raise several questions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The following problem has been making the rounds online.
+
+\begin{quote}
+\emph{Let $P\in\R[x]$ be a polynomial of degree $n\ge 4$ whose $n-1$ local extremum points form the vertices of a regular $(n-1)$-gon inscribed in a unit circle. Determine the leading coefficient of $P$.}
+\end{quote}
+
+It is not clear at first sight that the leading coefficient is determined, nor that such polynomials exist at all. Both are true, and the answer is pleasantly explicit.
+
+\begin{theorem}\label{thm:intro}
+Let $k=n-1\ge 3$. A polynomial of degree $k+1$ whose local extrema are the vertices of a regular $k$-gon with circumradius $R$ satisfies, after a translation of the plane and possibly the reflection $y\mapsto -y$,
+\begin{equation}\label{eq:chebsol}
+P'(x)=\frac{k^2-1}{k}\,T_k\!\left(\frac xR\right),\qquad
+P(x)=\frac{R}{2k}\Big[(k-1)\,T_{k+1}\!\left(\tfrac xR\right)-(k+1)\,T_{k-1}\!\left(\tfrac xR\right)\Big],
+\end{equation}
+where $T_m$ is the Chebyshev polynomial of the first kind. For unit circumradius the leading coefficient is
+\[
+a=\pm\,\frac{(n-2)\,2^{n-2}}{n-1},
+\]
+which equals $\pm\frac83$ for $n=4$ and $\pm6$ for $n=5$; for circumradius $R$ it is divided by $R^{n-1}$. Conversely, \eqref{eq:chebsol} has exactly this property.
+\end{theorem}
+
+The proof (\cref{sec:cheb}) is short: the $x$-coordinates of the vertices of a regular polygon are the roots of $T_k(x)-\cos k\varphi$, and evaluating the antiderivative on the circle reduces everything to a two-line computation with discrete Fourier modes. A by-product is that the polygon can only sit in one orientation, the \emph{Chebyshev position}, up to mirroring in the $x$-axis.
+
+This invites the obvious follow-up: what if the polygon is rotated? A polynomial of degree $k+1$ is then impossible, but if we allow higher degree, polynomials with exactly the prescribed local extrema always exist (\cref{thm:existence}), as long as no two vertices are stacked vertically. The least degree that works becomes an interesting function of the rotation. \Cref{fig:staircases} shows it for the triangle, square, pentagon and hexagon.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.92\linewidth]{fig-staircases.pdf}
+\caption{The least degree $\dmin(t)$ of a polynomial whose local extrema are exactly the vertices of a rotated regular $k$-gon, for the triangle, square, pentagon and hexagon, plotted against $t=\cos k\varphi$, which encodes the rotation (\cref{sec:setup}); computed numerically up to degree $16$--$19$ (\cref{sec:numerics}). The isolated dot at $t=0$ is the Chebyshev solution of degree $k+1$, itself a jump point; an open circle marks where a step ends at $t=0$ without including it. The other dots mark crossovers, where the family of least-degree solutions collapses to a single polynomial. For odd $k$ the staircase is symmetric; for even $k$ it is not. The inset in the hexagon panel magnifies $0.4945\le t\le0.4995$, where degree $13$ gives way to degree $17$ at $t\approx0.49588$ and degree $17$ to degree $19$ at $t\approx0.49798$.}
+\label{fig:staircases}
+\end{figure}
+
+Our main findings are:
+
+\begin{itemize}[leftmargin=1.5em]
+\item The solution set for a given polygon and degree is the intersection of an explicit affine family $P_0+(T_k-t)^2\R[x]$ with a cone (\cref{prop:family}); in degree $d$ it has dimension $d-2k+1$, generically.
+\item The least degree is a step function of the rotation, rigid at the Chebyshev position and tending to infinity at the degenerate positions (\cref{thm:staircase}).
+\item The first steps can be computed exactly. For the square, degree $7$ works precisely for $-3/5\le t<0$, where $t=\cos 4\varphi$ encodes the rotation (\cref{thm:square}); for the triangle, degree $6$ works precisely for $0<|t|\le(15-\sqrt{97})/8$ (\cref{thm:triangle}).
+\item For an even number of sides the two directions of rotation behave differently, and we explain why near the Chebyshev position (\cref{prop:near0}).
+\end{itemize}
+
+\Cref{sec:numerics} reports numerical experiments and lists questions we could not answer: the widths of the steps are not monotone in general, for some polygons the degree climbs in steps of $4$ on one side only, and certain stretches of the graph turn out to be nearly rigid even when the family of solutions is large.
+
+An interactive companion, which draws the polynomials, the families of solutions and the staircases discussed here, is available at \url{https://affinemess.com/regular-polygon-polynomials.html}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig-chebyshev.pdf}
+\caption{The Chebyshev solutions $P_k=\frac{1}{2k}\big[(k-1)T_{k+1}-(k+1)T_{k-1}\big]$ for $k=3,4,5,6$, with the regular $k$-gon formed by their local extrema inscribed in the unit circle.}
+\label{fig:chebyshev}
+\end{figure}
+
+\section{Setup}\label{sec:setup}
+
+Throughout, $k\ge3$. A regular $k$-gon $\Pi$ has vertices
+\[
+\big(u+R\cos\theta_j,\; v+R\sin\theta_j\big),\qquad \theta_j=\varphi+\frac{2\pi j}{k},\quad j=0,\dots,k-1.
+\]
+We say that a polynomial $P$ \emph{realizes} $\Pi$ if the set of points $(x_0,P(x_0))$ at which $P$ has a local extremum is exactly the vertex set of $\Pi$. The maps $P(x)\mapsto \lambda P(x/\lambda)$, $P(x)\mapsto P(x-u)+v$, $P(x)\mapsto -P(x)$ and $P(x)\mapsto P(-x)$ preserve the degree and transform realizations accordingly, so we may and do normalize $u=v=0$, $R=1$. We put
+\[
+t=\cos k\varphi .
+\]
+
+\begin{lemma}\label{lem:distinct}
+The vertices of $\Pi$ have pairwise distinct $x$-coordinates if and only if $|t|<1$. In that case the $x$-coordinates $x_j=\cos\theta_j$ are exactly the $k$ roots of $T_k(x)-t$, so that $T_k(x)-t=2^{k-1}\prod_j(x-\cos\theta_j)$.
+\end{lemma}
+
+\begin{proof}
+Since $k\theta_j\equiv k\varphi\pmod{2\pi}$, we have $T_k(\cos\theta_j)=\cos k\theta_j=t$, so every $x_j$ is a root of the degree-$k$ polynomial $T_k-t$. Two of them coincide if and only if $\theta_i\equiv-\theta_j\pmod{2\pi}$ for some $i\ne j$, i.e.\ $2\varphi\equiv-2\pi(i+j)/k$. This forces $2k\varphi\equiv0$, i.e.\ $t=\pm1$. Conversely, if $t=\pm1$ then $2\varphi=2\pi m/k$ for an integer $m$, and since $k\ge3$ there are $i\not\equiv j\pmod k$ with $i+j\equiv-m$, giving a coincidence. When the $x_j$ are distinct they are all $k$ roots, and $2^{k-1}$ is the leading coefficient of $T_k$.
+\end{proof}
+
+We call $\Pi$ \emph{admissible} if $|t|<1$. Only admissible polygons can be realized, since the graph of a function cannot contain two points with the same abscissa. For $\varphi\in(0,\pi/k)$ the map $\varphi\mapsto t$ is a bijection onto $(-1,1)$, and every admissible polygon is congruent, by a rotation through a multiple of $2\pi/k$, to exactly one of these.
+
+\begin{lemma}\label{lem:structure}
+Let $\Pi$ be admissible. A polynomial $P$ realizes $\Pi$ if and only if
+\[
+P'=(T_k-t)\,g
+\]
+for a nonzero polynomial $g$ that does not change sign on $\R$, and $P(x_j)=y_j:=\sin\theta_j$ for all $j$. In particular $\deg P=k+1+\deg g$ with $\deg g$ even, so $\deg P\ge k+1$ and $\deg P\equiv k+1\pmod 2$.
+\end{lemma}
+
+\begin{proof}
+A nonconstant polynomial has a local extremum at $x_0$ exactly when $P'$ changes sign there, i.e.\ when $x_0$ is a root of $P'$ of odd multiplicity. If $P'=(T_k-t)g$ with $g$ of constant sign, every real root of $g$ has even multiplicity, and the roots $x_j$ of $T_k-t$ are simple, so the odd-multiplicity roots of $P'$ are exactly the $x_j$. Conversely, if the odd-multiplicity real roots of $P'$ are exactly the $x_j$, then $P'$ is divisible by $\prod(x-x_j)$, and the quotient has only even-multiplicity real roots, hence constant sign. A nonzero polynomial of constant sign has even degree.
+\end{proof}
+
+We write $\dmin(t)$ for the least degree of a polynomial realizing the admissible polygon with parameter $t$ (for $\varphi\in(0,\pi/k)$), once we know it exists.
+
+\section{The minimal degree: Chebyshev polynomials}\label{sec:cheb}
+
+\begin{theorem}\label{thm:cheb}
+Let $\Pi$ be admissible. A polynomial of degree $k+1$ realizes $\Pi$ if and only if $t=0$, and in that case it is unique. For $\varphi=3\pi/(2k)$ it is
+\[
+P_k(x)=\frac{1}{2k}\Big[(k-1)\,T_{k+1}(x)-(k+1)\,T_{k-1}(x)\Big],\qquad P_k'=\frac{k^2-1}{k}\,T_k ,
+\]
+and for $\varphi=\pi/(2k)$, the mirror image in the $x$-axis, it is $-P_k$.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:structure,lem:distinct}, a realization of degree $k+1$ has $P'=c\,(T_k-t)$ with $c\ne0$. Substitute $x=\cos\theta$. By the chain rule and product-to-sum,
+\[
+\frac{d}{d\theta}P(\cos\theta)=-c\sin\theta\,(\cos k\theta-t)
+=\frac c2\big[\sin(k-1)\theta-\sin(k+1)\theta\big]+ct\sin\theta,
+\]
+so that
+\[
+P(\cos\theta)=\frac c2\left[\frac{\cos(k+1)\theta}{k+1}-\frac{\cos(k-1)\theta}{k-1}\right]-ct\cos\theta+\text{const}.
+\]
+At $\theta=\theta_j$ we have $k\theta_j\equiv k\varphi$, hence $\cos(k\pm1)\theta_j=\cos(k\varphi\pm\theta_j)=t\cos\theta_j\mp\sin k\varphi\,\sin\theta_j$. Substituting,
+\begin{equation}\label{eq:affreg}
+P(\cos\theta_j)=\alpha+\beta\cos\theta_j+\gamma\sin\theta_j,\qquad
+\beta=-\frac{c\,k^2\,t}{k^2-1},\quad \gamma=-\frac{c\,k\sin k\varphi}{k^2-1},
+\end{equation}
+with $\alpha$ a constant. We need $P(\cos\theta_j)=\sin\theta_j$ for all $j$. The vectors $(1)_j$, $(\cos\theta_j)_j$, $(\sin\theta_j)_j$ in $\R^k$ are nonzero and pairwise orthogonal, because $\sum_j e^{i\theta_j}=\sum_je^{2i\theta_j}=0$ for $k\ge3$. Comparing coefficients gives $\alpha=0$, $\beta=0$ and $\gamma=1$. Thus $t=0$, so $\sin k\varphi=\pm1$, and $c=\mp(k^2-1)/k$ is determined, as is $P$ (the constant of integration being fixed by $\alpha=0$). For $\varphi=3\pi/(2k)$ we get $\sin k\varphi=-1$ and $c=(k^2-1)/k$; integrating $T_k$ via $\int T_k=\frac12\big[\frac{T_{k+1}}{k+1}-\frac{T_{k-1}}{k-1}\big]$ gives $P_k$. Reading the computation backwards shows that $\pm P_k$ realize the two polygons.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:intro}]
+Undo the normalization: $P(x)=R\,P_k(x/R)$, whose leading coefficient is $\frac{(k-1)2^{k-1}}{k}R^{-k}$. With $k=n-1$ this is the stated value.
+\end{proof}
+
+\begin{remark}[Affinely regular polygons]
+Formula \eqref{eq:affreg} holds for every $t$. So if $P'=c\,(T_k-t)$ with $|t|<1$, the local extrema of $P$ are the image of a regular $k$-gon under the map $(x,y)\mapsto(x,\alpha+\beta x+\gamma y)$, a vertical shear followed by a vertical stretch; they form an \emph{affinely regular} polygon. The Chebyshev position is exactly the case without shear.
+\end{remark}
+
+\section{All rotations are realizable}\label{sec:existence}
+
+\begin{lemma}[Alternation]\label{lem:zigzag}
+Let $\Pi$ be admissible. Listed by increasing $x$-coordinate, the vertices alternate strictly between the upper and the lower half of the circumcircle. Consequently the $y$-coordinates zigzag: $(y_{j+1}-y_j)(y_j-y_{j-1})<0$ for consecutive vertices.
+\end{lemma}
+
+\begin{proof}
+Write $\theta=\pi+\alpha$ with $\alpha\in(-\pi,\pi]$. Then $x=-\cos\alpha$, so ordering by $x$ is ordering by $|\alpha|$, and a vertex lies in the upper half exactly when $\alpha<0$. The values of $\alpha$ form the set $\{\delta+ms\}\cap(-\pi,\pi]$ with $s=2\pi/k$ and some $\delta$, which we may take in $[0,s)$. Admissibility excludes $\delta\in\{0,s/2\}$ (these produce $|\alpha|$-ties or a vertex on the axis, which by symmetry also forces a tie), and after reflecting in the $x$-axis we may assume $0<\delta<s/2$. Then the absolute values in increasing order are
+\[
+\delta<s-\delta<s+\delta<2s-\delta<2s+\delta<\cdots,
+\]
+taken alternately from positive and negative $\alpha$. No vertex lies on the $x$-axis, so upper vertices have $y>0$ and lower ones $y<0$, which gives the zigzag.
+\end{proof}
+
+\begin{theorem}\label{thm:existence}
+Every admissible regular polygon is realized by some polynomial.
+\end{theorem}
+
+\begin{proof}
+Order the nodes $x_1<\dots<x_k$ and let $I_i=(x_i,x_{i+1})$. The polynomial $T_k-t$ has constant sign $\sigma_i$ on $I_i$, and these signs alternate. By \cref{lem:zigzag} so do the signs of $\Delta_i=y_{i+1}-y_i$, hence $\varepsilon:=\sigma_i\sign\Delta_i$ does not depend on $i$. Replacing $P$ by $-P$ and $\Pi$ by its mirror image if necessary, we may assume $\varepsilon=1$. By \cref{lem:structure} it suffices to find a polynomial $g\ge0$ on $\R$ with
+\[
+L_i(g):=\int_{I_i}(T_k-t)\,g\,dx=\Delta_i\qquad(i=1,\dots,k-1),
+\]
+then take $P=\int(T_k-t)g$ plus a suitable constant. Let $K$ be the convex cone of polynomials that are nonnegative on $\R$ and $C=L(K)\subset\R^{k-1}$ its image. Every element of $C$ has the sign pattern $(\sigma_i)$; we show that $C$ contains the open orthant $O$ of vectors with exactly this sign pattern, which contains $\Delta$.
+
+Let $w\in O$. Choose continuous bumps $\beta_i\ge0$ supported in $I_i$ and put $f=\sum_i\frac{w_i}{L_i(\beta_i)}\beta_i\ge0$; then $L(f)=w$. Given $\eta,\delta>0$, Weierstrass gives a polynomial $p$ with $|p-\sqrt{f+\eta}|<\delta$ on $[x_1,x_k]$, and $g=p^2\in K$ satisfies $L(g)\to L(f+\eta)$ as $\delta\to0$, while $L(f+\eta)\to w$ as $\eta\to0$. So $C$ is dense in $O$. A convex set whose closure contains an open set $O$ contains it: $O\subset\operatorname{int}\overline C=\operatorname{int}C\subset C$.
+\end{proof}
+
+\section{The family of solutions}\label{sec:family}
+
+\begin{proposition}\label{prop:family}
+Let $\Pi$ be admissible and $P_0$ a realization.
+\begin{enumerate}[label=(\alph*)]
+\item A polynomial $P$ with $P'$ divisible by $T_k-t$ and $P(x_j)=y_j$ for all $j$ differs from $P_0$ by a polynomial of the form $(T_k-t)^2h$.
+\item Hence the realizations of degree at most $d$ are the polynomials $P_0+(T_k-t)^2h$, $\deg h\le d-2k$, for which $g=P'/(T_k-t)$ has constant sign. They form a compact convex set in an affine space of dimension $\max(0,d-2k+1)$, of full dimension whenever one member has $g$ of the maximal degree $d-k-1$ and without real roots.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $Q=P-P_0$. It vanishes at the $k$ nodes, so $Q=(T_k-t)m$, and $Q'=T_k'm+(T_k-t)m'$ is divisible by $T_k-t$. Since the nodes are simple roots, $T_k'$ does not vanish at them, so $T_k-t$ divides $m$.
+
+(b) The description follows from (a) and \cref{lem:structure}; convexity holds because the constant-sign conditions are convex for a fixed sign. If a member has $g$ of degree $d-k-1$ without real roots, then $|g|\ge c\,(1+x^{d-k-1})$ for some $c>0$, a condition that survives small perturbations of the coefficients; this gives full dimension. For boundedness, suppose $P_0+\lambda(T_k-t)^2h$ is a realization for all $\lambda\ge0$. Then $F=(T_k-t)^2h$ vanishes at every node and $F'=(T_k-t)r$ with $r=\lim g_\lambda/\lambda$ of constant sign. On each $I_i$, $F$ is then monotone and vanishes at both ends, so $F\equiv0$.
+\end{proof}
+
+\begin{example}[The triangle in degree $6$]\label{ex:sextic}
+For $k=3$ and $d=6$ the family is a segment
+\[
+P_\lambda=P_0+\lambda(T_3-t)^2,\qquad (4x^3-3x-t)^2=16x^6-24x^4-8t\,x^3+9x^2+6t\,x+t^2 .
+\]
+So along the segment the coefficient of $x^5$ is constant, the coefficients of $x^3$ and $x$ move proportionally to $t$, the constant term proportionally to $t^2$, and only the even coefficients $x^6,x^4,x^2$ move freely. In terms of $g$, the segment is $g_\lambda=g_0+6\lambda(4x^2-1)$, because $P_\lambda'=P_0'+2\lambda(T_3-t)T_3'$ and $T_3'=12x^2-3$.
+\end{example}
+
+\section{The least degree as a function of the rotation}\label{sec:staircase}
+
+\begin{theorem}\label{thm:staircase}
+For each $k\ge3$ the least degree $\dmin\colon(-1,1)\to\Z$ has the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item $\dmin(t)\ge k+1$, with equality if and only if $t=0$; and $\dmin(t)\equiv k+1\pmod2$.
+\item On every compact subinterval of $(-1,1)$, $\dmin$ takes finitely many values and is piecewise constant with finitely many jumps.
+\item $\dmin(t)\to\infty$ as $t\to\pm1$. Quantitatively, if two consecutive vertices are at horizontal distance $\delta$ and vertical distance $\Delta$ and the nodes span an interval of length $\ell$, then $\dmin(t)^2\ge \ell\Delta/(2\delta)$.
+\item If $k$ is odd, $\dmin(-t)=\dmin(t)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is \cref{thm:cheb,lem:structure}.
+
+(ii) Write $A_D$ for the set of $t$ for which the polygon is realizable with $\deg g\le D$. Parametrize the polygon by $(c,s)=(\cos\varphi,\sin\varphi)$; all vertex coordinates are linear in $(c,s)$, and the condition ``there is a nonzero $g$ of degree at most $D$, of constant sign on $\R$, with $L(g)=\Delta$'' is a first-order formula over the reals. By Tarski--Seidenberg, and since $t=T_k(c)$, each $A_D$ is semialgebraic, hence a finite union of points and intervals. It remains to see that finitely many $A_D$ cover any compact $J\subset(-1,1)$. The proof of \cref{thm:existence} shows that $\Delta(t_0)$ lies in the interior of $L_{t_0}(K)$. Choose a small simplex around $\Delta(t_0)$ inside $L_{t_0}(K)$, and polynomials in $K$ mapping to its vertices; let $D$ bound their degrees. Since $L_t$ and $\Delta(t)$ depend continuously on $t$, for $t$ near $t_0$ the images of the same polynomials still span a simplex containing $\Delta(t)$, so $t\in A_D$. Compactness finishes the proof.
+
+(iii) Between consecutive extrema $P$ is monotone, so $|P|\le1$ on the span $[x_1,x_k]$ of the nodes. Markov's inequality gives $|P'|\le 2d^2/\ell$ there, while the mean value theorem gives $|P'|\ge\Delta/\delta$ somewhere between the two vertices. As $t\to\pm1$, two vertices that are consecutive in the $x$-order converge to the two endpoints of a vertical chord of positive length, so $\delta\to0$ while $\Delta$ stays bounded below.
+
+(iv) The reflection $x\mapsto-x$ maps a polygon with parameter $t$ to one with parameter $(-1)^kt$ and preserves degrees.
+\end{proof}
+
+Since $\delta$ is comparable to the angular distance from the degenerate position, (iii) shows that the crossover angles near $t=\pm1$ can shrink no faster than $c/d^2$.
+
+\subsection*{Even $k$: central symmetry}
+For even $k$ the regular $k$-gon is centrally symmetric, and $t\mapsto-t$ is no longer a symmetry: \cref{fig:staircases} shows that the two directions of rotation behave quite differently. The following reduction is the main tool.
+
+\begin{lemma}\label{lem:odd}
+Let $k$ be even and $P$ a realization of degree $d$. Then $\frac12\big(P(x)-P(-x)\big)$ is an odd realization of degree at most $d$. Consequently, realizations may be sought among odd $P$, for which $g(x)=h(x^2)$ with $h\ge0$ on $[0,\infty)$ (or $\le0$), and $\deg P=k+1+2\deg h$.
+\end{lemma}
+
+\begin{proof}
+$T_k$ is even, so $\frac12(P(x)-P(-x))'=(T_k-t)\cdot\frac12\big(g(x)+g(-x)\big)$, and the second factor has the same constant sign as $g$. The vertex set is invariant under $(x,y)\mapsto(-x,-y)$ (after normalizing the centre to the origin), so the odd part takes the value $\frac12\big(y_j-(-y_j)\big)=y_j$ at $x_j$.
+\end{proof}
+
+So for even $k$ a jump of $4$ in degree is a jump of $2$ in $\deg h$; see \cref{obs:parity}.
+
+\begin{proposition}[Near the Chebyshev position]\label{prop:near0}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $k$ is odd, then $\dmin(t)\le 2k$ for all sufficiently small $|t|$.
+\item If $k$ is even, there is for $t$ near $0$ a unique polynomial $g_t$ of degree at most $k-2$ with $L_t(g_t)=\Delta(t)$; it depends analytically on $t$, with $g_0$ constant. If the coefficient $\ell(t)$ of $x^{k-2}$ in $g_t$ satisfies $\ell'(0)\ne0$, then for small $t\ne0$ we have $\dmin(t)=2k-1$ on one side of $0$ and $\dmin(t)\ge2k+1$ on the other.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $\deg g\le D$ the linear map $L_t$ has kernel consisting of the $g$ with $P=(T_k-t)^2h$, which requires $D\ge k-1$, and then the kernel consists of the multiples of $T_k'$ when $D=k-1$ (\cref{prop:family}).
+
+(a) For odd $k$ take $D=k-1$, which is even. At $t=0$ the constant $g$ is a solution and $L_0$ has rank $k-1$, so for small $t$ there are solutions $g_t+\lambda T_k'$ with $g_t\to g_0$, a positive constant say. Fix $\lambda>0$ small enough that $g_0+\lambda T_k'>0$ on $\R$; its leading coefficient is positive and of top degree $k-1$, so the strict inequality survives the small perturbation $g_t-g_0$ on all of $\R$.
+
+(b) For even $k$ take $D=k-2$. Then $L_t$ is injective on a $(k-1)$-dimensional space, hence bijective, and $g_t$ is unique and analytic in $t$. By \cref{lem:odd} and uniqueness $g_t$ is even. Write $g_t=g_0+t\,q_t$ with $q_t\to q$ and the leading coefficient of $q$ equal to $\ell'(0)\ne0$. On the side where $t\,\ell'(0)$ has the sign of $g_0$, $t\,q_t$ is bounded below by $-C|t|$ uniformly in $x$, so $g_t$ keeps a constant sign. Since $\ell(t)\ne0$, $g_t$ has degree exactly $k-2$, so on this side $\dmin(t)=2k-1$ (any realization of degree at most $2k-1$ has $\deg g\le k-2$ and hence equals $g_t$). On the other side the leading coefficient of $g_t$ has the wrong sign while $g_t(0)\approx g_0$, so $g_t$ changes sign and no realization of degree at most $2k-1$ exists; as degrees are $\equiv k+1\pmod 2$, the next candidate is $2k+1$.
+\end{proof}
+
+For $k=4$ the hypothesis of (b) is verified in \cref{thm:square}; numerically it also holds for $k=6$, where degree $11$ works for small $t<0$ and degree $13$ is needed for small $t>0$. In (a) we do not know in general that no degree strictly between $k+1$ and $2k$ works; numerically none does for $k=5$ and $k=7$.
+
+\section{Exact crossover points}\label{sec:exact}
+
+\begin{theorem}[The square]\label{thm:square}
+Let $k=4$. Degree $5$ realizes the square only for $t=0$, and degree $7$ realizes it if and only if $-3/5\le t\le0$. Hence $\dmin(t)=7$ for $-3/5\le t<0$ and $\dmin(t)\ge9$ for $t>0$ and for $t<-3/5$. At the crossover $t=-3/5$ the unique realization of degree $7$ is, for the appropriate orientation,
+\[
+P(x)=-\tfrac52\,\big(15x^7-21x^5+7x^3\big),\qquad P'(x)=-\tfrac{525}{16}\,x^2\big(T_4(x)+\tfrac35\big),
+\]
+whose graph has a flat inflection at the origin; see \cref{fig:square}.
+\end{theorem}
+
+\begin{proof}
+Take $\varphi\in(0,\pi/4)$, so $t=\cos4\varphi$ runs over $(-1,1)$, and put $c=\cos\varphi>s=\sin\varphi>0$. The vertices with positive abscissa are $(c,s)$ and $(s,-c)$. By \cref{lem:odd} we may take $P$ odd of degree at most $7$, so $P=a\,I_0+b\,I_2$ with
+\[
+I_m(x)=\int_0^x\big(T_4(\xi)-t\big)\xi^m\,d\xi,\qquad g=a+bx^2 ,
+\]
+and $g$ has constant sign if and only if $ab\ge0$. The two conditions $P(c)=s$, $P(s)=-c$ give, by Cramer's rule with $\Delta=I_0(c)I_2(s)-I_0(s)I_2(c)$,
+\[
+a\Delta=c\,I_2(c)+s\,I_2(s),\qquad b\Delta=-\big(c\,I_0(c)+s\,I_0(s)\big).
+\]
+Both right-hand sides are symmetric in $p=c^2$, $q=s^2$, with $p+q=1$ and $u:=pq=\frac{1-t}{8}\in(0,\tfrac14)$. Using $p^2+q^2=1-2u$, $p^3+q^3=1-3u$ and $p^4+q^4=1-4u+2u^2$, a short computation gives
+\[
+c\,I_0(c)+s\,I_0(s)=\tfrac{16}{15}(8u-1),\qquad c\,I_2(c)+s\,I_2(s)=-\tfrac{16}{105}(4u-3)(5u-1).
+\]
+The determinant $\Delta$ does not vanish for $0<\varphi<\pi/4$: with $m=\tan(\varphi/2)$, its numerator factors as $m^3(m-1)^3(m+1)^3(m^2-2m-1)^3(m^2+2m-1)^3$, which has no root with $0<m<\tan(\pi/8)$. Therefore
+\[
+\frac ab=\frac{(4u-3)(5u-1)}{7(8u-1)},
+\]
+and since $4u-3<0$, we get $ab\ge0$ exactly when $(5u-1)(8u-1)\le0$, i.e.\ $\frac18\le u\le\frac15$, i.e.\ $-\frac35\le t\le0$. At $u=\frac18$ ($t=0$) we have $b=0$, the Chebyshev case of degree $5$. At $u=\frac15$ ($t=-\frac35$) we have $a=0$, and solving $b\,I_2(c)=s$ with $c^2=\frac{5+\sqrt5}{10}$ gives $b=-\frac{525}{16}$ and the stated $P$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.36\linewidth]{fig-square.pdf}
+\caption{The rigid degree-$7$ realization of the square at the crossover $t=-3/5$. Its derivative has a double root at $0$, a flat inflection.}
+\label{fig:square}
+\end{figure}
+
+\begin{theorem}[The triangle]\label{thm:triangle}
+Let $k=3$ and $\tau=\frac{15-\sqrt{97}}{8}=0.64389277\ldots$, the smaller root of $4t^2-15t+8$. Then $\dmin(t)=6$ exactly for $0<|t|\le\tau$.
+\end{theorem}
+
+The proof rests on two facts: the degree-$6$ family is a line along which $g$ keeps two values fixed, and those two values decide positivity.
+
+\begin{lemma}\label{lem:quad}
+Let $q(x)=\alpha x^2+\beta x+\gamma$. There is $\lambda\in\R$ with $q+\lambda(4x^2-1)\ge0$ on $\R$ if and only if $q(\frac12)\ge0$ and $q(-\frac12)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Necessity: $4x^2-1$ vanishes at $\pm\frac12$. Sufficiency: let $A=\alpha+4\gamma$, so that $q(\pm\frac12)=\frac14(A\pm2\beta)$ and the hypothesis says $A\ge2|\beta|$. With $\lambda=(4\gamma-\alpha)/8$ we get $q+\lambda(4x^2-1)=\frac A2\big(x^2+\frac14\big)+\beta x\ge\frac A2|x|-|\beta||x|\ge0$, using $x^2+\frac14\ge|x|$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:triangle}]
+By \cref{thm:staircase}(i) and (iv) we may take $t>0$, so $\varphi\in(0,\pi/6)$, and degrees are even, so it suffices to decide when degree $6$ works. By \cref{ex:sextic} the degree-$6$ solutions of the linear conditions are $g_\lambda=g_0+6\lambda(4x^2-1)$, and their values at $\pm\frac12$ do not depend on $\lambda$. Solving the two linear conditions explicitly (we did this by computer algebra, with $m=\tan(\varphi/2)$ as a rational parameter, and verified the resulting identity symbolically) gives
+\[
+g\big(\pm\tfrac12\big)=-\frac{4t^2\mp15t+8}{3\sin^33\varphi}.
+\]
+Here $\sin3\varphi>0$, and the realization has $g\le0$, so by \cref{lem:quad} (applied to $-g$) degree $6$ works if and only if $4t^2-15t+8\ge0$ and $4t^2+15t+8\ge0$. For $0<t<1$ the second always holds and the first holds exactly for $t\le\tau$.
+\end{proof}
+
+At $t=\tau$ the family collapses to a single polynomial whose $g$ has a double root at $x=\frac12$; at $t=0$ one endpoint of the segment is the Chebyshev quartic $P_3$ itself.
+
+\begin{proposition}[The square, $t>0$; computer-assisted]\label{prop:square9}
+For $k=4$ and $t>0$, degree $9$ realizes the square for $0<t\le\tau_9$, where $\tau_9=0.4950590103\ldots$ is a root of
+\[
+75t^4-616t^3-1902t^2-280t+675 .
+\]
+\end{proposition}
+
+\begin{proof}[Sketch]
+By \cref{lem:odd}, $g=h(x^2)$ with $h=a+by+cy^2\ge0$ on $[0,\infty)$, and the two conditions at the right-hand vertices cut out a line in $(a,b,c)$-space. That cone is bounded by the faces $a=0$, $c=0$ and the surface $b^2=4ac$, $b<0$ (a double root of $h$ at $y=-b/2c>0$). Requiring the line to be tangent to that surface and eliminating $\varphi$ by resultants gives the quartic. That this branch is the binding one, rather than a face, is a numerical observation: the root agrees with the crossover found by semidefinite programming (\cref{sec:numerics}) to nine digits.
+\end{proof}
+
+\section{Numerical exploration}\label{sec:numerics}
+
+\subsection*{Method}
+For a fixed polygon and $D=\deg g$, deciding whether a realization exists is a semidefinite feasibility problem: write $g=\pm\,v^{\mathsf T}Qv$ with $v=(T_0,\dots,T_{D/2})$ and $Q\succeq0$ (a polynomial nonnegative on $\R$ is a sum of squares), and impose the $k-1$ linear conditions $L(g)=\Delta$. Crossovers were located by bisection on the following measure of feasibility. Since the conditions $L(g)=\Delta$ are linear and the cone of nonnegative $g$ is invariant under scaling, we may normalize $\operatorname{tr}Q=1$ and ask only that $L(g)$ be a positive multiple of $\Delta$; we then maximize the smallest eigenvalue $\lambda_{\min}(Q)$. The optimum is positive exactly when there is a realization whose $g$ is a strictly positive definite sum of squares, and, unlike a residual or an eigenvalue bound for the unnormalized problem, it is not distorted by the overall size of $g$, which near the degenerate positions varies over many orders of magnitude. For drawing we chose, within each family, the analytic centre (maximizing $\log\det Q$). We also computed exact envelopes, i.e.\ the maximum and minimum of $P(x)$ and of each coefficient over the family, as pairs of semidefinite programs. Every polynomial shown was corrected to satisfy the vertex conditions to $10^{-9}$, and checked to have $P'$ changing sign exactly $k$ times. The highest steps are the least well conditioned.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+polygon & side & least degree, and the end of its step (value of $|t|$)\\
+\midrule
+triangle & both & $6\;(\tau=\tfrac{15-\sqrt{97}}8=0.64389)$, $8\;(0.85606)$, $10\;(0.93271)$, $12\;(0.96474)$, $14\;(0.97985)$, $16\;(0.98765)$\\
+square & $t<0$ & $7\;(\tfrac35)$, $9\;(0.81947)$, $11\;(0.90807)$, $13\;(0.94854)$, $15\;(0.96902)$, $17\;(0.98024)$\\
+square & $t>0$ & $9\;(\tau_9=0.49506)$, $13\;(0.70354)$, $17\;(0.80668)$\\
+pentagon & both & $10\;(0.36756)$, $12\;(0.49940)$, $14\;(0.59702)$, $16\;(0.71537)$\\
+hexagon & $t<0$ & $11\;(0.44072)$, $15\;(0.65056)$, $19\;(0.76365)$\\
+hexagon & $t>0$ & $13\;(0.49588)$, $17\;(0.49798)$, $19\;(0.70460)$\\
+\bottomrule
+\end{tabularx}
+\caption{Crossovers. Exact values are from \cref{sec:exact}; the others are numerical, accurate to about the digits shown.}
+\label{tab:crossovers}
+\end{table}
+
+\begin{observation}[Widths of the steps]\label{obs:widths}
+\Cref{fig:staircases} is drawn on the true $t$-axis. For the triangle and for the left side of the square the steps get monotonically narrower, as one would guess. This is false in general. For the pentagon the degree-$14$ step, $0.49940\le t\le0.59702$, is narrower than the following degree-$16$ step, $0.59702\le t\le0.71537$ (in terms of the rotation, $1.34^\circ$ against $1.81^\circ$); at $t=0.60$ both solvers we used certify degree $14$ infeasible, while degree $16$ remains comfortably feasible up to $t=0.714$. For the hexagon with $t>0$, degree $17$ survives only on the sliver $0.49588\le t\le0.49798$, followed by a wide degree-$19$ step. Because the sliver is so narrow we certified it rigorously rather than trusting the solver's verdict. A realization in degree $d$ is certified by a positive definite Gram matrix $Q$ satisfying $L(g)=\Delta$ exactly; we corrected the numerical $Q$ onto these linear conditions in $50$-digit arithmetic and checked that it stays positive definite. Non-existence in degree $d$ is certified by multipliers $\mu\in\R^{k-1}$ with $\mu\cdot\Delta<0$ for which the functional $g\mapsto\sum_i\mu_iL_i(g)$ has a positive definite moment matrix on $v=(T_0,\dots,T_{D/2})$: it is then nonnegative on every sum of squares, so no admissible $g$ can satisfy $L(g)=\Delta$. With such certificates, at $t=0.4965$ and $t=0.4975$ degree $17$ is realized and degrees $13$ and $15$ are excluded, and at $t=0.4990$ degree $17$ is excluded and degree $19$ realized.
+\end{observation}
+
+\begin{observation}[Steps of four]\label{obs:parity}
+In terms of $m=\deg h$ (\cref{lem:odd}), the values at which a new step begins are: square, $t>0$: $m=2,4,6$; square, $t<0$: every $m$ from $1$ to $6$; hexagon, $t<0$: $m=2,4,6$; hexagon, $t>0$: $m=3,5,6$ (the step at $m=5$ being the sliver above). So on some sides polynomials $h$ of odd degree never help, which shows up as the degree of $P$ climbing in steps of $4$. This is not a general law for even $k$.
+\end{observation}
+
+\begin{observation}[Rate]\label{obs:rate}
+For the triangle, the crossover angles $\varphi_d$, measured from the degenerate position, satisfy $\varphi_d\,d^2\approx10.45,\,11.59,\,12.30,\,12.78,\,13.14,\,13.43$ for $d=6,8,\dots,16$. This is consistent with $\varphi_d\sim C/d^2$, the rate allowed by \cref{thm:staircase}(iii), with $C$ around $14$ or $15$.
+\end{observation}
+
+\begin{observation}[Stiff segments]\label{obs:stiff}
+The family of least-degree solutions can be large while particular stretches of the graph are nearly rigid. \Cref{fig:envelopes} shows exact envelopes. For the pentagon at $t=0.549$ (degree $14$, a $5$-parameter family), the family's vertical spread on the side that must drop the full height of the polygon over the shortest horizontal distance is about $0.11$, against $0.7$ to $1.1$ on its neighbours, and it shrinks further as the next crossover approaches. This is an inequality phenomenon: the constraint $g\ge0$ is nearly binding there, as for extremal polynomials in Markov-type inequalities. It is different from the exact rigidity of coefficients in \cref{ex:sextic}. Note also that wherever the band runs flat along the height of a neighbouring vertex, the envelope has reached the bound imposed by monotonicity between consecutive extrema.
+\end{observation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig-envelopes.pdf}
+\caption{Families of least-degree realizations. The shaded band is the exact range of the whole family at each $x$ between the outermost extrema, the dark curve its analytic centre. Left: the triangle in degree $6$, a segment of solutions. Right: the pentagon in degree $14$, where the band nearly vanishes on the steep side.}
+\label{fig:envelopes}
+\end{figure}
+
+\section{Questions}
+
+\begin{question}
+Is the end of every step an algebraic number of controlled degree, and is there a pattern in the exact crossovers beyond $\frac35$, $\frac{15-\sqrt{97}}8$ and $\tau_9$? Which constraint is binding at each crossover: a face of the cone of nonnegative $g$, or a tangency?
+\end{question}
+
+\begin{question}
+Prove, or disprove, that for odd $k$ the least degree just off the Chebyshev position is exactly $2k$, and that for even $k$ it is $2k-1$ on one side and $2k+1$ on the other (that is, that $\ell'(0)\ne0$ in \cref{prop:near0}). Which side is which?
+\end{question}
+
+\begin{question}
+Explain \cref{obs:parity}: why do odd-degree $h$ never help on the right side of the square or on the left side of the hexagon? A natural route is to study the dual certificates of infeasibility, which are signed measures on the nodes' intervals.
+\end{question}
+
+\begin{question}
+Determine the asymptotics of the crossover angles as $d\to\infty$. Is $\varphi_d d^2$ convergent, and to what?
+\end{question}
+
+\begin{question}
+When are the step widths monotone? Is the pentagon's behaviour (\cref{obs:widths}) a small-degree accident, or does non-monotonicity persist?
+\end{question}
+
+\begin{question}
+Describe the stiff segments quantitatively: which interval between consecutive extrema is the stiffest, and how does the minimal spread of the family on it scale with $t$ within a step?
+\end{question}
+
+\section*{A note on authorship}
+This work grew out of a problem shared online. Claude Opus 5.5, a language model made by Anthropic, carried out the computer algebra and the numerical experiments and drafted the text; Alon Amit posed the questions, directed the work, checked the arguments, and is responsible for the results. Statements that rest on computation are labelled as such.
+
+\end{document}
