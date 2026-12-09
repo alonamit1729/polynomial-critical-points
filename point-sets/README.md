@@ -1,6 +1,7 @@
 # Point sets as extremal points of polynomials
 
-Alon Amit, Claude Fable 5.2, Claude Opus 5.5. Submitted to *Hexagon*, December 2026.
+Alon Amit, Claude Fable 5.2, Claude Opus 5.5. *Hexagon* [2612.00385v2](https://hexagonmath.org/2612.00385v2), December 2026;
+the code for that version is tag [`point-sets-v1`](https://github.com/alonamit1729/polynomial-critical-points/releases/tag/point-sets-v1).
 
 - Paper: [`paper/point-sets.pdf`](paper/point-sets.pdf), source `paper/point-sets.tex` plus `paper/sec-*.tex`
   (build with `latexmk -pdf point-sets.tex` in `paper/`).
